@@ -8,7 +8,8 @@ import { Figure, loadSheet, sheetMeta } from './figure.js';
 export const SAY = ['Hello.', 'Follow me.', 'Look at this.', 'Did you see that?', 'Good luck with your form.', 'Thank you.'];
 export const ABOUT = ['The tall clock', 'The old photograph', 'Mrs Thrane', 'The free-standing door', 'The printing engine', 'The quiet person on the stairs', 'My request', 'The rain'];
 export const THINK = ['is worth a second look.', 'was kinder than I expected.', 'made me laugh.', 'made me miss somebody.', 'is not what it says it is.', 'is waiting for you.'];
-const PUBLIC = ['street', 'reception', 'temporal', 'emotional', 'alternate', 'records', 'room4'], MAX = 8; // figures drawn at once
+export const WAVE = SAY.length, STAMP = WAVE + 1; // two things that are done rather than said; server/ knows how many there are
+const PUBLIC = ['street', 'reception', 'temporal', 'emotional', 'alternate', 'records', 'room4', 'canteen'], MAX = 8; // figures drawn at once
 const int = (n, L) => Number.isInteger(n) && n >= 0 && n < L, num = q => /^\d{4}$/.test(q) ? q : '', here = id => PUBLIC.includes(id) ? id : null;
 export const title = q => num(q) ? 'Visitor no. ' + q : 'A visitor without a number';
 // another visitor's sheet: their own description, drawn at half size, a little at a time
@@ -40,7 +41,7 @@ export class Others {
   put(patch) { this.room?.presence(patch).catch(() => { }); }
   // called every frame with the visitor's own position
   tick(dt, S, me, started) {
-    if (!this.room) return; if ((this.t -= dt) < 0) { this.t = .15; const s = this.h.save(), m = started && this.shown ? { on: 1, r: here(S.id), x: +me.x.toFixed(2), z: +me.z.toFixed(2), d: me.d, f: me.f ? 1 : 0, q: num(s.queue), l: Object.values(Look.clean(s.look)) } : { on: 0 }; const diff = {}; for (const k in m) if (JSON.stringify(m[k]) !== JSON.stringify(this.sent[k])) diff[k] = m[k]; if (Object.keys(diff).length) { Object.assign(this.sent, diff); this.put(diff); } }
+    if (!this.room) return; if ((this.t -= dt) < 0) { this.t = .15; const s = this.h.save(), m = started && this.shown ? { on: 1, r: here(S.id), x: +me.x.toFixed(2), z: +me.z.toFixed(2), d: me.d, f: me.f ? 1 : 0, s: me.s ? 1 : 0, q: num(s.queue), l: Object.values(Look.clean(s.look)) } : { on: 0 }; const diff = {}; for (const k in m) if (JSON.stringify(m[k]) !== JSON.stringify(this.sent[k])) diff[k] = m[k]; if (Object.keys(diff).length) { Object.assign(this.sent, diff); this.put(diff); } }
     const near = [...this.live.values()].filter(o => this.shown && started && here(S.id) && o.p.r === S.id && Number.isFinite(o.p.x) && Number.isFinite(o.p.z)).map(o => { const b = S.bounds; o.x1 = Math.max(b[0], Math.min(b[2], o.p.x)); o.z1 = Math.max(b[1], Math.min(b[3], o.p.z)); return o; }).sort((a, b) => Math.hypot(a.x1 - me.x, a.z1 - me.z) - Math.hypot(b.x1 - me.x, b.z1 - me.z)).slice(0, MAX), keep = new Set(near);
     for (const o of this.live.values()) if (o.fig && (!keep.has(o) || o.S !== S)) this.remove(o); for (const o of near) this.step(o, dt, S);
   }
@@ -49,8 +50,8 @@ export class Others {
     if (o.fig && o.key !== key) this.remove(o);
     if (!o.fig) { if (o.wait === key) return; o.wait = key; sheetFor(look).then(sh => { o.wait = null; if (o.fig || this.h.scene() !== S || this.live.get(o.id) !== o || o.p.r !== S.id) return; o.fig = new Figure(sh, {}); o.S = S; o.key = key; o.x = o.x1; o.z = o.z1; o.w = o.p.w?.[1]; o.v = { n: { fig: o.fig }, op: 1, u: o.fig.mat.uniforms.uOp = { value: 1 }, meshes: [o.fig.mesh], boxes: [] }; S.veil.push(o.v); S.scene.add(o.fig.group); o.item = { peer: o, r: 1.5, get x() { return o.x; }, get z() { return o.z; }, get y() { return S.floor(o.x, o.z) + 1.95; }, label: () => 'Greet ' + title(o.p.q).replace(/^V|^A/, c => c.toLowerCase()), act: G => G.greet(o) }; trim(new Set([...this.live.values()].map(q => q.key))); }, () => { o.wait = null; }); return; }
     const f = o.fig, dx = o.x1 - o.x, dz = o.z1 - o.z, d = Math.hypot(dx, dz), k = 1 - Math.exp(-dt * 9); if (d > 5) { o.x = o.x1; o.z = o.z1; } else { o.x += dx * k; o.z += dz * k; }
-    const dir = ['f', 's', 'b'].includes(o.p.d) ? o.p.d : 'f'; f.flip = o.p.f === 1; f.mat.uniforms.uFlip.value = f.flip ? 1 : 0; const w = o.p.w; if (Array.isArray(w) && w[1] !== o.w) { o.w = w[1]; if (int(w[0], SAY.length)) { this.bubble(o, SAY[w[0]]); f.play('reach', { once: 1, force: 1 }); o.busy = 1.4; if (w[2] && w[2] === this.self()) this.h.greeted(o); } }
-    if (d > .09) { o.busy = 0; f.play(dir === 's' ? 'walk' : dir === 'b' ? 'walkBack' : 'walkFront'); } else if ((o.busy = Math.max(0, (o.busy || 0) - dt)) === 0 && !/^blink/.test(f.name)) f.play(dir === 's' ? 'idleSide' : dir === 'b' ? 'idleBack' : 'idle'); f.base = dir === 's' ? 'idleSide' : dir === 'b' ? 'idleBack' : 'idle';
+    const dir = ['f', 's', 'b'].includes(o.p.d) ? o.p.d : 'f'; f.flip = o.p.f === 1; f.mat.uniforms.uFlip.value = f.flip ? 1 : 0; const w = o.p.w; if (Array.isArray(w) && w[1] !== o.w) { o.w = w[1]; const to = w[2] && w[2] === this.self(); if (w[0] === WAVE) { if (o.p.s !== 1) f.play('wave', { force: 1 }); o.busy = 1.9; if (to) this.h.waved(o); } else if (w[0] === STAMP) { f.play('reach', { once: 1, force: 1 }); o.busy = 1.4; if (to) this.h.stamped(o); } else if (int(w[0], SAY.length)) { this.bubble(o, SAY[w[0]]); f.play('reach', { once: 1, force: 1 }); o.busy = 1.4; if (to) this.h.greeted(o); } }
+    const rest = o.p.s === 1 ? 'sit' : dir === 's' ? 'idleSide' : dir === 'b' ? 'idleBack' : 'idle'; if (d > .09) { o.busy = 0; f.play(dir === 's' ? 'walk' : dir === 'b' ? 'walkBack' : 'walkFront'); } else if ((o.busy = Math.max(0, (o.busy || 0) - dt)) === 0 && !/^blink/.test(f.name)) f.play(rest); f.base = rest;
     f.group.position.set(o.x, S.floor(o.x, o.z), o.z); f.tick(dt); if (o.bub) this.h.place(o.bub, o.x, f.group.position.y + 2.05, o.z, o);
   }
   self() { return this.room?.peers().find(p => p.sameTab)?.peer; }

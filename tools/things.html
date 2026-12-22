@@ -1,0 +1,7 @@
+<!-- contact sheet: the cat, and every small object -->
+<link rel="stylesheet" href="../css/fonts.css"><body style="margin:0;background:#b9a883"><canvas id=c></canvas><script type=module>
+import { Illustrator } from '../js/pen/rig.js'; import { drawCat, catAnims } from '../js/pen/cat.js'; import { thing, things } from '../js/pen/things.js';
+await document.fonts.load('700 20px "Cormorant Garamond"'); const c = document.getElementById('c'), I = new Illustrator(), t = document.createElement('canvas'); t.width = 320; t.height = 480; c.width = 1400; c.height = 1130; const x = c.getContext('2d'); let i = 0;
+for (const a of Object.values(catAnims())) for (const p of a.frames) { const g = t.getContext('2d'); g.clearRect(0, 0, 320, 480); drawCat(I, p, i + 1); I.finish(g, 0, 0); x.drawImage(t, 70, 370, 180, 105, i % 8 * 175, (i / 8 | 0) * 135, 230, 134); i++; }
+things.forEach((k, j) => x.drawImage(thing(k), j % 7 * 200, 560 + (j / 7 | 0) * 210)); window.ok = 1;
+</script>

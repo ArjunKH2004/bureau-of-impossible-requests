@@ -1,10 +1,10 @@
 <canvas id=c></canvas><script type=module>
-import { Illustrator, CELL_W, CELL_H } from '../js/pen/rig.js'; import { drawFigure } from '../js/pen/figure.js'; import { CAST, animations } from '../js/pen/cast.js';
+import { Illustrator, CELL_W, CELL_H } from '../js/pen/rig.js'; import { drawFigure } from '../js/pen/figure.js'; import { CAST, animations } from '../js/pen/cast.js'; import { drawCat, catAnims } from '../js/pen/cat.js';
 const COLS = 8, I = new Illustrator();
-window.ids = Object.keys(CAST);
-window.bake = (id, only) => { const C = CAST[id], A = animations(id, C), list = [], meta = { cell: [CELL_W, CELL_H], cols: COLS, anims: {} };
+window.ids = [...Object.keys(CAST), 'cat'];
+window.bake = (id, only) => { const C = CAST[id], A = id === 'cat' ? catAnims() : animations(id, C), list = [], meta = { cell: [CELL_W, CELL_H], cols: COLS, anims: {} };
   for (const [n, a] of Object.entries(A)) { if (only && !only.includes(n)) continue; const s = list.length; list.push(...a.frames); meta.anims[n] = { start: s, count: a.frames.length, fps: a.fps, ...(a.loop && { loop: 1 }), ...(a.hold && { hold: 1 }), ...(a.dur && { dur: a.dur }), ...(a.hit && { hit: a.hit }) }; }
   const c = document.getElementById('c'); c.width = CELL_W * COLS; c.height = CELL_H * Math.ceil(list.length / COLS); const x = c.getContext('2d'); meta.rows = Math.ceil(list.length / COLS);
-  list.forEach((p, i) => { drawFigure(I, C, p, i + 1); I.finish(x, i % COLS * CELL_W, Math.floor(i / COLS) * CELL_H); }); return { meta, url: c.toDataURL('image/webp', .9) }; };
+  list.forEach((p, i) => { id === 'cat' ? drawCat(I, p, i + 1) : drawFigure(I, C, p, i + 1); I.finish(x, i % COLS * CELL_W, Math.floor(i / COLS) * CELL_H); }); return { meta, url: c.toDataURL('image/webp', .9) }; };
 window.ready = 1;
 </script>

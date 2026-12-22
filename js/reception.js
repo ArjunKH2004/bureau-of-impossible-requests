@@ -66,6 +66,9 @@ export function reception(S) { // S: {scene, solids, items, ...} - filled in by 
   m.desk(0, -3.4, 5, 1.15, 1.12); for (const s of [-1, 1]) { m.push(s * 2.85, 0, -4.3, -s * PI / 2.0); m.desk(0, 0, 2, .9, 1.12); m.pop(); m.lamp(s * 2.05, 1.12, -3.5); m.box(s * 2.85, 1.12, -5.0, .7, .5, .5, { c: C.brown, p: 3 }); }
   m.block(0, -4.4, 5.4, 2.2);
   m.stack(1.35, 1.12, -3.55, 7); m.stack(-1.3, 1.12, -3.65, 4); m.lathe(-.95, 1.12, -3.2, [[.06, 0], [.07, .06], [.03, .1]], { c: C.black, seg: 10 });
+  // the canteen door, in the east aisle between the windows, with a sign hung out where it can be seen from the hall
+  m.push(13.3, 0, 4.5, -PI / 2); m.doorcase(0, 0, 0, 1.5, 2.5, { ped: 0 }); m.leaf(0, 0, .02, 1.5, 2.5, { c: C.red }); m.pane(0, 1.86, .12, .74, .6, 'z+', { c: C.paper, p: 10 }); m.pop(); m.pane(11.9, .013, 4.5, 2.2, 1.5, 'y+', { c: C.red, p: 12, mid: 1 });
+  m.box(12.2, 3.72, 4.5, 2.3, .07, .07, { c: C.black, p: 5 }); m.box(12.95, 3.2, 4.5, .05, .55, .05, { c: C.black, p: 5 }); for (const x of [11.3, 12.7]) m.box(x, 3.55, 4.5, .03, .2, .03, { c: C.black, p: 5 });
   // hanging queue board
   for (const s of [-1, 1]) for (let i = 0; i < 26; i++) m.ring(s * 1.3, 5.35 + i * .24, -4.6, .06, .018, { c: C.black, p: 5, seg: 8, ts: 4, ry: i % 2 ? PI / 2 : 0, id: .5 }); m.box(0, 4.1, -4.6, 3.3, 1.2, .28, { c: C.deep, p: 0 }); m.box(0, 5.3, -4.6, 3.5, .1, .4, { c: C.brass, p: 8 }); m.box(0, 4.02, -4.6, 3.5, .1, .4, { c: C.brass, p: 8 });
   // token machine
@@ -94,6 +97,7 @@ export function reception(S) { // S: {scene, solids, items, ...} - filled in by 
   S.caseFace = add(plate(A.paperBits.clocks({ window: '22 DEC 26' }), 4.6, 2.79, -5.9, .84, .84, { ink: .3, glow: .2 }));
   S.pendulum = add(part(k => { k.box(0, -.95, 0, .025, .9, .015, { c: C.brass, p: 8 }); k.cyl(0, -.98, 0, .12, .03, { rx: PI / 2, c: C.brass, p: 8 }); }, 4.6, 2.05, -5.9)); 
   add(plate(A.sign('Temporal Affairs', 'DEPT. 2 — PAST, PRESENT & OTHER'), -10.6, 4.55, -12.9, 3.2, .8)); add(plate(A.sign('Emotional Affairs', 'DEPT. 3 — BY APPOINTMENT OR OTHERWISE'), 10.6, 4.55, -12.9, 3.2, .8));
+  add(plate(A.sign('Canteen', '& LOST PROPERTY', { bg: A.RED, fg: '#ecdcb6', h: 300, s: 130, s2: 52 }), 12, 3.3, 4.5, 1.8, .53)).material.side = THREE.DoubleSide;
   add(plate(A.sign('Records', 'RESTRICTED · FORM 9-R', { bg: A.RED, fg: '#ecdcb6', s: 110 }), -8.6, LY + 4.35, ZN + .8, 2.2, .55)); add(plate(A.sign('Lift', 'ALL FLOORS, INCL. 3½', { s: 110 }), 8.6, LY + 5.0, ZN + .3, 1.9, .47));
   add(plate(A.sign('Reception', null, { h: 170, s: 110 }), 0, .56, -2.755, 1.9, .31)); 
   add(plate(A.paperBits.directory(), -3.9 + sin(.32) * .07, 1.85, 4.6 + cos(.32) * .07, 1.32, 1.98, { ry: .32 })); add(plate(A.paperBits.noticeboard(), 4.3 - sin(.3) * .06, 1.68, 4.2 + cos(.3) * .06, 2.52, 1.68, { ry: -.3 }));
