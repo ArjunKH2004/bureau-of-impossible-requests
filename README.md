@@ -145,6 +145,8 @@ node tools/fit.mjs 1280x720 390x700
 
 ## Credits
 
+Made by **K H Arjun**: [Webpage](https://kharjun.com/) · [Instagram](https://www.instagram.com/a.rjunnn._/) · [LinkedIn](https://www.linkedin.com/in/kharjun/) · [Behance](https://www.behance.net/arjunkh/)
+
 - [three.js](https://github.com/mrdoob/three.js), MIT licence.
 - Fonts: Cormorant Garamond, IBM Plex Mono, IM Fell Double Pica SC, La Belle Aurore and Libre Baskerville, from Google Fonts under the SIL Open Font License.
 - Music: "Shalour City" from *Pokémon X* and *Pokémon Y* (`assets/audio/theme.mp3`). It belongs to its owners and is not covered by any licence of this project. Replace it before you reuse the game.
