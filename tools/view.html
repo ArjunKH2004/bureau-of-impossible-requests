@@ -1,0 +1,10 @@
+<!doctype html><link rel=stylesheet href="../css/fonts.css"><style>body{margin:0}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas><script type=module>
+import * as THREE from '../vendor/three.module.min.js'; import { Press, U, spriteMat } from '../js/engrave.js'; import { makeRoom } from '../js/rooms.js';
+await Promise.all(['20px "IM Fell Double Pica SC"','700 20px "Cormorant Garamond"','500 20px "Cormorant Garamond"','600 20px "IBM Plex Mono"','20px "La Belle Aurore"'].map(f=>document.fonts.load(f)));
+const q=new URLSearchParams(location.search), S=makeRoom(q.get('r')||'reception');
+const P=new Press(document.getElementById('c')); P.size(innerWidth,innerHeight,1.5); const n=(k,d)=>(q.get(k)||d).split(',').map(Number);
+const sp=n('at',S.spawn.def.slice(0,2).join()), Cc=S.cam.zones?.find(z=>z.t(...sp))||S.cam, px=sp[0]*(Cc.x??S.cam.x), py=S.floor(...sp), cam=new THREE.PerspectiveCamera(S.cam.fov,innerWidth/innerHeight,.3,120);
+if(q.get('p')){cam.position.set(...n('p'));cam.lookAt(...n('t'));}else{cam.position.set(px+Cc.off[0],py+Cc.off[1],sp[1]+Cc.off[2]);cam.lookAt(px+Cc.look[0],py+Cc.look[1],sp[1]+Cc.look[2]);} cam.updateMatrixWorld();
+U.uL.value.forEach((l,i)=>l.set(...(S.lights[i]||[0,-99,0,0]))); U.uAmb.value=S.amb;U.uKey.value=S.key;P.uni.uRain.value=S.rain||0;P.uni.uWarm.value=S.warm||0;P.uni.uFog.value.set(...S.fog);
+P.shadows(S.scene,new THREE.Vector3(...S.ctr),S.R,new THREE.Vector3(...S.dir));let N=0; const go=()=>{P.render(S.scene,cam); window.ok=++N; }; go(); window.info=P.r.info.render; 
+</script>

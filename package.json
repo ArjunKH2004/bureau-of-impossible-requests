@@ -1,0 +1,2 @@
+{ "name":"bureau-of-impossible-requests","private":true,"type":"module",
+  "scripts":{"start":"npx http-server . -p 8080 -c-1","bake":"node tools/bake.mjs"} }

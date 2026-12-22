@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bureau of Impossible Requests</title>
+<meta name="claude:search" content="Bureau of Impossible Requests: a browser game and explorable 3D world drawn as an antique engraving. The player walks through an old government office as a visitor, talks to animated 2D paper characters, fills in application forms for impossible requests, waits for a decision and uncovers the institution's mystery. Other people playing at the same time appear in the same rooms, and visitors can pin notes for each other. Narrative adventure, exploration game, paper theatre.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Bureau of Impossible Requests, an explorable engraved building"></canvas>
+<div id="plate" aria-live="polite"></div>
+<div id="tag"><button class="paper" tabindex="-1"></button></div>
+<div id="step" class="paper" aria-live="polite"><b>Next</b><span></span></div>
+<svg id="point" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 50 L4 27 H13 V3 H27 V27 H36 Z"/><path class="h" d="M22 7 V44 M25 7 V38 M28 31 L25 38"/></svg>
+<div id="notes" aria-live="polite"></div>
+<div id="folk" role="status"></div>
+<div id="tabs"><button class="paper" id="bhelp">Help<kbd>H</kbd></button><button class="paper" id="bsound">Sound<kbd>M</kbd></button><button class="paper" id="bfolio">Folio<kbd>Tab</kbd></button></div>
+<section id="title" class="paper gone"><h1>Bureau of Impossible Requests</h1><p>Explore a very odd government office. Ask it for something impossible, and find out what it has been hiding.</p><div class="go"></div><div class="keys">Walk: WASD or arrow keys, or click the floor. Do something: E, or click it. Hurry: Shift. Folio: Tab.</div></section>
+<div id="cap" class="paper" role="dialog" aria-live="polite"></div>
+<div id="desk"></div>
+<div id="load" class="paper"><b>Bureau of Impossible Requests</b><div class="bar"><i></i></div><span>Inking the plates</span></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

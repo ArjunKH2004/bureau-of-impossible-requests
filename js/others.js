@@ -1,0 +1,61 @@
+// OTHER VISITORS. Whoever has the page open walks the same rooms (claude.ai "room"), and anyone may leave one pinned
+// note behind (claude.ai "db"). Nobody types to anybody: people are known by queue number, and every word is chosen
+// from the lists below, so only small whole numbers travel. Without the service the building is simply quiet.
+import * as THREE from '../vendor/three.module.min.js';
+import * as Look from './look.js';
+import { Figure, loadSheet, sheetMeta } from './figure.js';
+export const SAY = ['Hello.', 'Follow me.', 'Look at this.', 'Did you see that?', 'Good luck with your form.', 'Thank you.'];
+export const ABOUT = ['The tall clock', 'The old photograph', 'Mrs Thrane', 'The free-standing door', 'The printing engine', 'The quiet person on the stairs', 'My request', 'The rain'];
+export const THINK = ['is worth a second look.', 'was kinder than I expected.', 'made me laugh.', 'made me miss somebody.', 'is not what it says it is.', 'is waiting for you.'];
+const PUBLIC = ['street', 'reception', 'temporal', 'emotional', 'alternate', 'records', 'room4'], MAX = 8; // figures drawn at once
+const int = (n, L) => Number.isInteger(n) && n >= 0 && n < L, num = q => /^\d{4}$/.test(q) ? q : '', here = id => PUBLIC.includes(id) ? id : null;
+export const title = q => num(q) ? 'Visitor no. ' + q : 'A visitor without a number';
+// another visitor's sheet: their own description, drawn at half size, a little at a time
+const drawn = new Map(); let line = Promise.resolve();
+function sheetFor(look) {
+  const key = Object.values(look).join(); if (drawn.has(key)) { const p = drawn.get(key); drawn.delete(key); drawn.set(key, p); return p; }
+  const p = line = line.catch(() => { }).then(async () => { const F = Look.frames(look), c = document.createElement('canvas'), one = document.createElement('canvas'); c.width = 1280; c.height = 1920; one.width = 320; one.height = 480; const x = c.getContext('2d'), y = one.getContext('2d'); x.imageSmoothingQuality = 'high'; for (let i = 0; i < F.list.length; i++) { y.clearRect(0, 0, 320, 480); Look.draw(F, i, y); x.drawImage(one, i % 8 * 160, (i / 8 | 0) * 240, 160, 240); await new Promise(r => setTimeout(r, 12)); } return { tex: Look.texture(c), meta: (await sheetMeta()).visitor }; });
+  drawn.set(key, p); return p;
+}
+const trim = used => { for (const [k, p] of drawn) { if (drawn.size <= MAX + 4) break; if (!used.has(k)) { drawn.delete(k); p.then(s => s.tex.dispose(), () => { }); } } };
+
+export class Others {
+  constructor(h) { this.h = h; this.live = new Map(); this.notes = []; this.count = 0; this.sent = {}; this.t = 0; this.n = 0; this.open(); }
+  async open() {
+    const use = n => Promise.resolve(window.claude?.use?.(n)).catch(() => null);
+    use('room').then(r => { if (!r) return; this.room = r; r.onPeers(c => this.census(c.peers), () => { this.room = null; this.census([]); }); });
+    const [db, user] = await Promise.all([use('db'), use('user')]); if (!db) return; this.db = db;
+    /* the root is locked to the owner, so can('data.write') says nothing about notes/{self}: try, and let the write decide */ this.id = !user ? null : await user.id().catch(() => null);
+    db.collection('notes').onSnapshot(s => { this.notes = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(n => int(n.a, ABOUT.length) && int(n.b, THINK.length)).sort((a, b) => (+b.t || 0) - (+a.t || 0)); }, () => { });
+  }
+  get shown() { return this.h.save().folk !== false; }
+  census(peers) { // who is in the building, told apart by document so that a second tab is a second visitor
+    const seen = new Set(), was = this.count; for (const p of peers) { if (p.sameTab || p.kind !== 'viewer' || !p.presence || p.presence.on !== 1) continue; seen.add(p.peer); let o = this.live.get(p.peer); if (!o) this.live.set(p.peer, o = { id: p.peer, say: null }); o.p = p.presence; }
+    for (const [k, o] of this.live) if (!seen.has(k)) { this.remove(o); this.live.delete(k); } this.count = this.live.size; if (this.shown && this.count > was && was === 0) this.h.note('You are not the only visitor today.'); this.h.tally(this.shown ? this.count : 0);
+  }
+  remove(o) { if (o.fig) { o.fig.group.removeFromParent(); o.fig.mesh.geometry.dispose(); o.fig.sg.dispose(); o.S.veil = o.S.veil.filter(v => v !== o.v); } o.fig = o.v = o.S = null; o.bub?.remove(); o.bub = null; }
+  things() { return [...this.live.values()].filter(o => o.fig).map(o => o.item); }
+  say(i, to) { this.n = this.n % 1e6 + 1; this.put({ w: [i, this.n, to || ''] }); }
+  put(patch) { this.room?.presence(patch).catch(() => { }); }
+  // called every frame with the visitor's own position
+  tick(dt, S, me, started) {
+    if (!this.room) return; if ((this.t -= dt) < 0) { this.t = .1; const s = this.h.save(), m = started && this.shown ? { on: 1, r: here(S.id), x: +me.x.toFixed(2), z: +me.z.toFixed(2), d: me.d, f: me.f ? 1 : 0, q: num(s.queue), l: Object.values(Look.clean(s.look)) } : { on: 0 }; const diff = {}; for (const k in m) if (JSON.stringify(m[k]) !== JSON.stringify(this.sent[k])) diff[k] = m[k]; if (Object.keys(diff).length) { Object.assign(this.sent, diff); this.put(diff); } }
+    const near = [...this.live.values()].filter(o => this.shown && started && here(S.id) && o.p.r === S.id && Number.isFinite(o.p.x) && Number.isFinite(o.p.z)).map(o => { const b = S.bounds; o.x1 = Math.max(b[0], Math.min(b[2], o.p.x)); o.z1 = Math.max(b[1], Math.min(b[3], o.p.z)); return o; }).sort((a, b) => Math.hypot(a.x1 - me.x, a.z1 - me.z) - Math.hypot(b.x1 - me.x, b.z1 - me.z)).slice(0, MAX), keep = new Set(near);
+    for (const o of this.live.values()) if (o.fig && (!keep.has(o) || o.S !== S)) this.remove(o); for (const o of near) this.step(o, dt, S);
+  }
+  step(o, dt, S) {
+    const look = Look.clean(Object.fromEntries(Object.keys(Look.DEFAULT).map((k, i) => [k, Array.isArray(o.p.l) ? o.p.l[i] : 0]))), key = Object.values(look).join();
+    if (o.fig && o.key !== key) this.remove(o);
+    if (!o.fig) { if (o.wait === key) return; o.wait = key; sheetFor(look).then(sh => { o.wait = null; if (o.fig || this.h.scene() !== S || this.live.get(o.id) !== o || o.p.r !== S.id) return; o.fig = new Figure(sh, {}); o.S = S; o.key = key; o.x = o.x1; o.z = o.z1; o.w = o.p.w?.[1]; o.v = { n: { fig: o.fig }, op: 1, u: o.fig.mat.uniforms.uOp = { value: 1 }, meshes: [o.fig.mesh], boxes: [] }; S.veil.push(o.v); S.scene.add(o.fig.group); o.item = { peer: o, r: 1.5, get x() { return o.x; }, get z() { return o.z; }, get y() { return S.floor(o.x, o.z) + 1.95; }, label: () => 'Greet ' + title(o.p.q).replace(/^V|^A/, c => c.toLowerCase()), act: G => G.greet(o) }; trim(new Set([...this.live.values()].map(q => q.key))); }, () => { o.wait = null; }); return; }
+    const f = o.fig, dx = o.x1 - o.x, dz = o.z1 - o.z, d = Math.hypot(dx, dz), k = 1 - Math.exp(-dt * 9); if (d > 5) { o.x = o.x1; o.z = o.z1; } else { o.x += dx * k; o.z += dz * k; }
+    const dir = ['f', 's', 'b'].includes(o.p.d) ? o.p.d : 'f'; f.flip = o.p.f === 1; f.mat.uniforms.uFlip.value = f.flip ? 1 : 0; const w = o.p.w; if (Array.isArray(w) && w[1] !== o.w) { o.w = w[1]; if (int(w[0], SAY.length)) { this.bubble(o, SAY[w[0]]); f.play('reach', { once: 1, force: 1 }); o.busy = 1.4; if (w[2] && w[2] === this.self()) this.h.greeted(o); } }
+    if (d > .09) { o.busy = 0; f.play(dir === 's' ? 'walk' : dir === 'b' ? 'walkBack' : 'walkFront'); } else if ((o.busy = Math.max(0, (o.busy || 0) - dt)) === 0 && !/^blink/.test(f.name)) f.play(dir === 's' ? 'idleSide' : dir === 'b' ? 'idleBack' : 'idle'); f.base = dir === 's' ? 'idleSide' : dir === 'b' ? 'idleBack' : 'idle';
+    f.group.position.set(o.x, S.floor(o.x, o.z), o.z); f.tick(dt); if (o.bub) this.h.place(o.bub, o.x, f.group.position.y + 2.05, o.z, o);
+  }
+  self() { return this.room?.peers().find(p => p.sameTab)?.peer; }
+  bubble(o, text) { o.bub?.remove(); const b = o.bub = document.createElement('div'); b.className = 'bub paper'; b.textContent = text; document.body.append(b); setTimeout(() => { b.remove(); if (o.bub === b) o.bub = null; }, 4200); }
+  // ---- the noticeboard
+  text(n) { return `${ABOUT[n.a]} ${THINK[n.b]}`; }
+  get mine() { return this.id && this.notes.find(n => n.id === this.id); }
+  pin(a, b, q) { return this.db.doc('notes/' + this.id).set({ a, b, q: num(q), t: Date.now() }); }
+}

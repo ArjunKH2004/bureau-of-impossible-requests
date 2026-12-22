@@ -1,0 +1,6 @@
+<body style="margin:0;background:#c9b994"><canvas id=c></canvas><script type=module>
+import { frames, draw, DEFAULT, CHOICES } from '../js/look.js';
+const q = new URLSearchParams(location.search), rows = JSON.parse(q.get('l')), poses = (q.get('p') || 'idle,walk,idleBack').split(','), S = +(q.get('s') || .7), T = document.createElement('canvas'); T.width = 320; T.height = 480;
+const c = document.getElementById('c'), n = rows.length * poses.length, cols = +(q.get('c') || 9); c.width = cols * 220 * S / .7; c.height = Math.ceil(n / cols) * 480 * S; const x = c.getContext('2d'); let i = 0;
+for (const l of rows) { const F = frames({ ...DEFAULT, ...l }); for (const p of poses) { const t = T.getContext('2d'); t.clearRect(0, 0, 320, 480); draw(F, F.at[p][0] + 1, t); const w = 220 / .7 * S; x.drawImage(T, i % cols * w + (w - 320 * S) / 2, (i / cols | 0) * 480 * S, 320 * S, 480 * S); i++; } } window.ok = 1;
+</script>
