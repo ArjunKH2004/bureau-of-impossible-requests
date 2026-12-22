@@ -43,6 +43,7 @@ Follow the slip marked **Next**. It says what to do, and a red marker shows you 
 | Hurry | Hold `Shift` | |
 | Use or talk | `E`, or click the label | Tap the label |
 | Your papers | `Tab` | Folio |
+| Turn a page | `←` `→`, or Next | Swipe, or Next |
 | Wave | `V` | Greet somebody, then choose it |
 | Help | `H` | Help |
 | Sound on or off | `M` | The sound button |
@@ -118,7 +119,7 @@ Any host for static files will also do, but then there are no other visitors.
 | `js/story.js`, `requests.js`, `docs.js` | Dialogue, applications and decisions, documents |
 | `js/lost.js`, `certificate.js` | Lost property and stamps, the certificate |
 | `js/look.js`, `js/pen/` | Your appearance, and the pen that draws every character |
-| `js/guide.js`, `ui.js` | The Next slip and marker, dialogue and paper |
+| `js/guide.js`, `ui.js`, `pages.js` | The Next slip and marker, dialogue, paper, and pages that turn instead of scrolling |
 | `js/others.js`, `cloud.js` | Other visitors, and the connection to the live room |
 | `js/audio.js` | Sound effects and music, with the volumes at the top |
 | `functions/`, `server/` | The live room on Cloudflare |
@@ -134,6 +135,12 @@ npm run bake -- ottery cat
 
 ```bash
 OUT=/tmp node tools/play.mjs request
+```
+
+`fit.mjs` opens every document at the screen sizes you give it and reports anything cut off:
+
+```bash
+node tools/fit.mjs 1280x720 390x700
 ```
 
 ## Credits

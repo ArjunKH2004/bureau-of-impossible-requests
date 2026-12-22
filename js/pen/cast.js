@@ -141,20 +141,22 @@ export function animations(id, C) {
     add(n, fr, 10, { loop: 1 });
   }
   add('idle', breath.map(b => f({ breath: b })), 4, { loop: 1 });
-  add('blink', [f({ open: .4, breath: .2 }), f({ open: 0, breath: .2 })], 12);
+  add('blink', [...(id === 'visitor' || id === 'almost' ? [] : [f({ open: .4, breath: .2 })]), f({ open: 0, breath: .2 })], 12);
   if ((id === 'visitor' || id === 'almost')) {
     add('idleSide', [0, .6, 1, .5].map(b => f({ yaw: 78, breath: b })), 4, { loop: 1 }); add('blinkSide', [f({ yaw: 78, open: 0, breath: .3 })], 10);
     add('idleBack', [0, .6, 1, .5].map(b => f({ yaw: 158, breath: b })), 4, { loop: 1 });
     walk('walkFront', 18, hold); walk('walk', 80, hold); walk('walkBack', 162, hold);
     add('turnFS', [f({ yaw: 42, head: 18 }), f({ yaw: 62, head: 10 })], 14); add('turnSB', [f({ yaw: 105, head: 18 }), f({ yaw: 132, head: 14 })], 14);
-    add('reach', [f({ yaw: 40, hr: hr(6, 84, 14), kr: 'open' }), f({ yaw: 44, hr: hr(8, 100, 34), kr: 'point', lean: 4 }), f({ yaw: 44, hr: hr(8, 101, 38), kr: 'point', lean: 5 })], 8, { hold: 1 });
-    add('surprise', [f({ wide: 1, brow: 1, mouth: 'o', bob: 1 }), f({ wide: 1, brow: 1.8, mouth: 'O', bob: 3.5, hr: hr(-2, 112, 12), kr: 'open' }), f({ wide: 1, brow: 1.6, mouth: 'O', hr: hr(-1, 111, 13), kr: 'open' })], 8, { hold: 1 });
+    add('reach', [f({ yaw: 40, hr: hr(6, 84, 14), kr: 'open' }), f({ yaw: 44, hr: hr(8, 100, 34), kr: 'point', lean: 4 })], 8, { hold: 1 });
+    add('surprise', [f({ wide: 1, brow: 1, mouth: 'o', bob: 1 }), f({ wide: 1, brow: 1.8, mouth: 'O', bob: 3.5, hr: hr(-2, 112, 12), kr: 'open' })], 8, { hold: 1 });
     add('listen', [f({ yaw: 40, tilt: 3, breath: .2 }), f({ yaw: 40, tilt: 4, breath: .8, gy: -.2 })], 2, { loop: 1 }); 
     add('talk', ['e', 'a', 'shut', 'o'].map((m, i) => f({ yaw: 40, mouth: m, nod: [0, 4, 1, 3][i], hr: hr(4, 84 + i * 2, 18 + i), kr: 'open' })), 7, { loop: 1 });
     add('read', [f({ nod: 20, gy: 1, hr: hr(10, 98, 21), kr: 'hold', pr: 'paper' }), f({ nod: 20, gy: 1, gx: .4, breath: .7, hr: hr(10, 98.6, 21), kr: 'hold', pr: 'paper' })], 1.5, { loop: 1 });
-    /* three more fill the sheet's last row exactly (64 cells): a fourth would make it too tall for some phones */
+    /* these six fill the sheet's last row exactly (64 cells): one more would make it too tall for some phones */
     add('wave', [f({ yaw: 24, hr: hr(-33, y + 22, 8), kr: 'open', mouth: 'e', brow: 1 }), f({ yaw: 24, hr: hr(-22, y + 30, 9), kr: 'open', mouth: 'e', brow: 1, tilt: 3 })], 5, { loop: 1 });
     add('sit', [{ yaw: 62, sit: 1, bob: 50 - C.legY, breath: .3, fr: [32, 0], fl: [28, 0], hr: [-7, 60, 24], hl: [7, 61, 25], head: -8, smile: .4 }], 1, { loop: 1 });
+    const low = (h, o) => ({ yaw: 70, sit: 1, bob: h - C.legY, fr: [10, 0], fl: [24, 0], hl: [8, h + 15, 27], kr: 'open', gy: 1, smile: 1, ...o });
+    add('stoop', [low(40, { lean: 12, nod: 10, hr: [-6, 50, 38] })], 9); add('crouch', [low(13, { lean: 24, nod: 6, hr: [-6, 33, 50] }), low(13, { lean: 26, nod: 8, hr: [-6, 27, 60], breath: .6 })], 2.4, { loop: 1 });
     return A;
   }
   add('look', [f({ head: -16, gx: -.6 }), f({ head: -44, gx: -.9 }), f({ head: -46, gx: -.9, breath: .7 }), f({ head: -14 }), f({ head: 26, gx: .7 }), f({ head: 40, gx: .9, breath: .6 }), f({ head: 16 })], 5, { dur: [1, 4, 5, 1, 1, 6, 1] });
