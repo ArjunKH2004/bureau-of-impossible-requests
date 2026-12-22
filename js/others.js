@@ -1,7 +1,8 @@
 // OTHER VISITORS. Whoever has the page open walks the same rooms (claude.ai "room"), and anyone may leave one pinned
-// note behind (claude.ai "db"). Nobody types to anybody: people are known by queue number, and every word is chosen
+// note behind (claude.ai "db"). Hosted elsewhere, cloud.js offers the same from server/. Nobody types to anybody: people are known by queue number, and every word is chosen
 // from the lists below, so only small whole numbers travel. Without the service the building is simply quiet.
 import * as THREE from '../vendor/three.module.min.js';
+import { use as cloud } from './cloud.js';
 import * as Look from './look.js';
 import { Figure, loadSheet, sheetMeta } from './figure.js';
 export const SAY = ['Hello.', 'Follow me.', 'Look at this.', 'Did you see that?', 'Good luck with your form.', 'Thank you.'];
@@ -22,7 +23,7 @@ const trim = used => { for (const [k, p] of drawn) { if (drawn.size <= MAX + 4) 
 export class Others {
   constructor(h) { this.h = h; this.live = new Map(); this.notes = []; this.count = 0; this.sent = {}; this.t = 0; this.n = 0; this.open(); }
   async open() {
-    const use = n => Promise.resolve(window.claude?.use?.(n)).catch(() => null);
+    const use = n => Promise.resolve(window.claude?.use ? window.claude.use(n) : cloud(n)).catch(() => null);
     use('room').then(r => { if (!r) return; this.room = r; r.onPeers(c => this.census(c.peers), () => { this.room = null; this.census([]); }); });
     const [db, user] = await Promise.all([use('db'), use('user')]); if (!db) return; this.db = db;
     /* the root is locked to the owner, so can('data.write') says nothing about notes/{self}: try, and let the write decide */ this.id = !user ? null : await user.id().catch(() => null);
@@ -39,7 +40,7 @@ export class Others {
   put(patch) { this.room?.presence(patch).catch(() => { }); }
   // called every frame with the visitor's own position
   tick(dt, S, me, started) {
-    if (!this.room) return; if ((this.t -= dt) < 0) { this.t = .1; const s = this.h.save(), m = started && this.shown ? { on: 1, r: here(S.id), x: +me.x.toFixed(2), z: +me.z.toFixed(2), d: me.d, f: me.f ? 1 : 0, q: num(s.queue), l: Object.values(Look.clean(s.look)) } : { on: 0 }; const diff = {}; for (const k in m) if (JSON.stringify(m[k]) !== JSON.stringify(this.sent[k])) diff[k] = m[k]; if (Object.keys(diff).length) { Object.assign(this.sent, diff); this.put(diff); } }
+    if (!this.room) return; if ((this.t -= dt) < 0) { this.t = .15; const s = this.h.save(), m = started && this.shown ? { on: 1, r: here(S.id), x: +me.x.toFixed(2), z: +me.z.toFixed(2), d: me.d, f: me.f ? 1 : 0, q: num(s.queue), l: Object.values(Look.clean(s.look)) } : { on: 0 }; const diff = {}; for (const k in m) if (JSON.stringify(m[k]) !== JSON.stringify(this.sent[k])) diff[k] = m[k]; if (Object.keys(diff).length) { Object.assign(this.sent, diff); this.put(diff); } }
     const near = [...this.live.values()].filter(o => this.shown && started && here(S.id) && o.p.r === S.id && Number.isFinite(o.p.x) && Number.isFinite(o.p.z)).map(o => { const b = S.bounds; o.x1 = Math.max(b[0], Math.min(b[2], o.p.x)); o.z1 = Math.max(b[1], Math.min(b[3], o.p.z)); return o; }).sort((a, b) => Math.hypot(a.x1 - me.x, a.z1 - me.z) - Math.hypot(b.x1 - me.x, b.z1 - me.z)).slice(0, MAX), keep = new Set(near);
     for (const o of this.live.values()) if (o.fig && (!keep.has(o) || o.S !== S)) this.remove(o); for (const o of near) this.step(o, dt, S);
   }

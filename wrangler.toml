@@ -1,0 +1,9 @@
+# The website (Cloudflare Pages). Deploy server/ first: this binds to the live room defined there.
+name = "bureau-of-impossible-requests"
+pages_build_output_dir = "."
+compatibility_date = "2026-06-01"
+
+[[durable_objects.bindings]]
+name = "BUREAU"
+class_name = "Bureau"
+script_name = "bureau-rooms"

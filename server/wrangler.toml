@@ -1,0 +1,13 @@
+# The live room: who is in the building, and the notes on the board. Reached only through the website.
+name = "bureau-rooms"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = false
+
+[[durable_objects.bindings]]
+name = "BUREAU"
+class_name = "Bureau"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Bureau"]

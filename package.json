@@ -1,2 +1,2 @@
 { "name":"bureau-of-impossible-requests","private":true,"type":"module",
-  "scripts":{"start":"npx http-server . -p 8080 -c-1","bake":"node tools/bake.mjs"} }
+  "scripts":{"start":"npx http-server . -p 8080 -c-1","dev:room":"wrangler dev -c server/wrangler.toml --port 8790","dev:site":"wrangler pages dev --port 8788","bake":"node tools/bake.mjs"} }
