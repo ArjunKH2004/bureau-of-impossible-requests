@@ -57,7 +57,7 @@ export function reception(S) { // S: {scene, solids, items, ...} - filled in by 
   // north wall and the great clock
   m.pane(0, 11, ZN, 27, 16, 'z+', { c: C.stone, p: 1, mid: 1 }); for (const s of [-1, 1]) { m.push(0, LY, 0); m.column(s * 5.2, ZN + .7, 8.2, .52, { solid: 0, drum: 2.6 }); m.column(s * 12, ZN + .7, 8.2, .52, { solid: 0, drum: 2.6 }); m.pop(); }
   m.cornice(-13.4, 13.4, H, ZN + .5, { p: 9 }); m.cornice(-13.4, 13.4, LY + 3.95, ZN + .1, { p: 15 });
-  m.push(0, 0, ZN + .02); for (let i = 0; i < 32; i++) { const a = (i + .5) / 32 * PI * 2; m.push(cos(a) * 3.2, H + 3.05 + sin(a) * 3.2, .1, 0, 1, 0, a - PI / 2); m.box(0, -.3, 0, .6, .62, .5, { c: i % 2 ? C.pale : C.stone }); m.pop(); } m.pop();
+  m.push(0, 0, ZN + .02); for (let i = 0; i < 32; i++) { const a = (i + .5) / 32 * PI * 2; m.push(cos(a) * 2.8, H + 3.4 + sin(a) * 2.8, .1, 0, 1, 0, a - PI / 2); m.box(0, -.3, 0, .53, .58, .5, { c: i % 2 ? C.pale : C.stone }); m.pop(); } m.pop();
   for (const s of [-1, 1]) for (const [x, w] of [[8.6, 2.2]]) { m.push(s * x, 8.55, ZN + .05); m.pane(0, 1.1, .02, w, 2.4, 'z+', { c: C.paper, p: 10 }); for (const q of [-1, 1]) m.box(q * (w / 2 + .1), -.1, 0, .24, 2.5, .24, { c: C.pale }); m.box(0, -.25, .06, w + .7, .18, .4, { c: C.pale }); m.pop(); }
   // landing doors: Records (left) and the lift (right); between them, a doorcase with nothing in it
   m.push(-8.6, LY, ZN + .04); m.doorcase(0, 0, 0, 1.7, 2.8, { c: C.stone }); m.leaf(0, 0, -.02, 1.7, 2.8, { c: 0x4a3f3a }); for (let i = 0; i < 9; i++) m.box(-.72 + i * .18, 0, .3, .035, 2.8, .035, { c: C.black, p: 5, id: .61 }); for (const y of [.3, 1.4, 2.5]) m.box(0, y, .3, 1.7, .06, .05, { c: C.black, p: 5, id: .61 }); m.pop();
@@ -88,9 +88,9 @@ export function reception(S) { // S: {scene, solids, items, ...} - filled in by 
   S.scene.add(m.build()); S.solids.push(...m.solid);
   const add = o => (S.scene.add(o), o);
   // ---- printed matter
-  add(plate(A.paperBits.sealTex('#2a1f1b', '#cdb277'), 0, LY + 6.62, ZN + .16, 3.1, 3.1, { ink: .6 })); add(part(k => { k.ring(0, 0, 0, 1.6, .13, { c: C.brass, p: 8, seg: 48 }); k.ring(0, 0, 0, 1.85, .05, { c: C.brass, p: 8, seg: 48 }); }, 0, LY + 6.62, ZN + .16));
-  const big = add(plate(A.paperBits.clocks({}), 0, H + 1.7 + 1.35, ZN + .3, 5.4, 5.4, { ink: .3, glow: .35 })); add(part(k => k.ring(0, 0, 0, 2.75, .16, { c: C.brass, p: 8, seg: 56 }), 0, H + 3.05, ZN + .3));
-  S.bigClock = add(hands(0, H + 3.05, ZN + .36, 2.7)); S.caseClock = add(hands(4.6, 2.79, -5.86, .4));
+  add(plate(A.paperBits.sealTex('#2a1f1b', '#cdb277'), 0, LY + 6.46, ZN + .16, 2.62, 2.62, { ink: .6 })); add(part(k => { k.ring(0, 0, 0, 1.36, .11, { c: C.brass, p: 8, seg: 48 }); k.ring(0, 0, 0, 1.56, .045, { c: C.brass, p: 8, seg: 48 }); }, 0, LY + 6.46, ZN + .16));
+  const big = add(plate(A.paperBits.clocks({}), 0, H + 3.4, ZN + .3, 4.75, 4.75, { ink: .3, glow: .35 })); add(part(k => k.ring(0, 0, 0, 2.42, .15, { c: C.brass, p: 8, seg: 56 }), 0, H + 3.4, ZN + .3));
+  S.bigClock = add(hands(0, H + 3.4, ZN + .36, 2.38)); S.caseClock = add(hands(4.6, 2.79, -5.86, .4));
   S.caseFace = add(plate(A.paperBits.clocks({ window: '22 DEC 26' }), 4.6, 2.79, -5.9, .84, .84, { ink: .3, glow: .2 }));
   S.pendulum = add(part(k => { k.box(0, -.95, 0, .025, .9, .015, { c: C.brass, p: 8 }); k.cyl(0, -.98, 0, .12, .03, { rx: PI / 2, c: C.brass, p: 8 }); }, 4.6, 2.05, -5.9)); 
   add(plate(A.sign('Temporal Affairs', 'DEPT. 2 — PAST, PRESENT & OTHER'), -10.6, 4.55, -12.9, 3.2, .8)); add(plate(A.sign('Emotional Affairs', 'DEPT. 3 — BY APPOINTMENT OR OTHERWISE'), 10.6, 4.55, -12.9, 3.2, .8));
