@@ -17,6 +17,7 @@ npm start
 | `js/others.js` | other live visitors and the shared noticeboard |
 | `js/cloud.js` | connects to the live server when hosted outside claude.ai |
 | `functions/live.js`, `server/` | the multiplayer server (Cloudflare) |
+| `js/audio.js`, `assets/audio/` | sound effects, the desk bell, and the looped music (levels at the top of the file) |
 | `js/look.js` | visitor customization (Form R-1) |
 | `js/pen/` | draws every character, frame by frame |
 | `js/story.js`, `docs.js`, `requests.js` | dialogue, documents, applications and decisions |
