@@ -1,5 +1,5 @@
 // The building, heard. Its sounds are synthesised; the music is one looped recording.
-const MUSIC = .75, AMBIENT = .4, THEME = 'assets/audio/theme.mp3', OVERLAP = 4.5; // levels, and seconds of crossfade at the loop
+const MUSIC = .5, AMBIENT = .2, THEME = 'assets/audio/theme.mp3', OVERLAP = 4.5; // levels, and seconds of crossfade at the loop
 let ding = null, c, out, to, master, fx, amb, mus, noise, rev, L = { x: 0, z: 0 }, on = true, vol = .7, room = '', timers = [];
 const R = Math.random, now = () => c.currentTime;
 export const Sound = {
