@@ -4,7 +4,7 @@
 
 # Bureau of Impossible Requests
 
-**A short mystery game for the browser. Ask a strange government office for something impossible, and find out why it was built.**
+**A short mystery game for the browser. A strange government office already knows your name. Find out why.**
 
 [**Play it now**](https://bureau-of-impossible-requests.pages.dev/) · nothing to install, no account
 
@@ -12,7 +12,9 @@
 
 </div>
 
-You arrive at an office that takes applications for things nobody can grant: an afternoon back, an apology from yourself, permission to have been on time yesterday. You fill in the form. You wait. Somebody reads it, and a decision comes back.
+You sign the register at a strange office and find that you signed it once before, in 1871. Three departments each hold one piece of the answer: when, why, and what if.
+
+It is an office that takes applications for things nobody can grant: an afternoon back, an apology from yourself, permission to have been on time yesterday. You fill in the form. You wait. Somebody reads it, and a decision comes back.
 
 Everything is drawn like an engraving: a 3D building made of ink lines, with people in it who are drawn by code, one frame at a time.
 
@@ -31,7 +33,7 @@ Everything is drawn like an engraving: a 3D building made of ink lines, with peo
 - **Other people.** Visitors who are playing now appear in the building. You can greet them, wave, stamp each other's cards, share a bench, and leave notes on the board.
 - **A certificate** of your request and its decision, to save or share.
 
-Only the story is needed to finish. The rest is there if you like it.
+Only the story and one request are needed to finish. The rest is there if you like it.
 
 ## How to play
 
