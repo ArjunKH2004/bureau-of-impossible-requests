@@ -1,5 +1,6 @@
 // Hand-authored plates: the seal, clock faces, signage, notices and charts, drawn with the same pen everywhere.
 import * as THREE from '../vendor/three.module.min.js';
+import { EMBLEM } from './emblem.js';
 export const INK = '#2a1f1b', PAPER = '#e9e0cc', GREEN = '#2f4d42', RED = '#8d3338', BRASS = '#b58a50', PARCH = '#d8c9a9', SAGE = '#a5a58d';
 const { PI, sin, cos, max, min, floor, abs } = Math, TAU = PI * 2;
 export const F = { fell: '"IM Fell Double Pica SC"', corm: '"Cormorant Garamond"', bask: '"Libre Baskerville"', mono: '"IBM Plex Mono"', hand: '"La Belle Aurore"' };
@@ -11,26 +12,14 @@ export function hatchIn(g, gap, ang, w, x, y, R) { g.save(); g.translate(x, y); 
 export function wrap(g, s, x, y, w, lh) { let l = ''; for (const wd of s.split(' ')) { if (wd === '|') { g.fillText(l, x, y); l = ''; y += lh; continue; } const t = l ? l + ' ' + wd : wd; if (g.measureText(t).width > w) { g.fillText(l, x, y); l = wd; y += lh; } else l = t; } g.fillText(l, x, y); return y + lh; }
 export function border(g, x, y, w, h, s = 1) { g.lineWidth = 3 * s; g.strokeRect(x, y, w, h); g.lineWidth = s; g.strokeRect(x + 7 * s, y + 7 * s, w - 14 * s, h - 14 * s); for (const [cx, cy, sx, sy] of [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]]) { g.save(); g.translate(cx, cy); g.scale(sx * s, sy * s); for (const r of [14, 20, 26]) arc(g, 7, 7, r, 0, PI / 2, 1); g.restore(); } }
 
-// THE SEAL: an archway that is also the bow of a key, whose keyhole is cut inside the key itself. A quill serves as the bit.
-export function seal(g, x, y, R, ink = INK, bg = null, ring = 1) {
-  g.save(); g.translate(x, y); g.scale(R / 200, R / 200); g.strokeStyle = g.fillStyle = ink;
-  if (bg) { g.fillStyle = bg; g.beginPath(); g.arc(0, 0, 200, 0, TAU); g.fill(); g.fillStyle = ink; }
-  if (ring) { arc(g, 0, 0, 197, 0, TAU, 5); arc(g, 0, 0, 187, 0, TAU, 1.5); arc(g, 0, 0, 143, 0, TAU, 1.5); arc(g, 0, 0, 137, 0, TAU, 4); for (let i = 0; i < 96; i++) { const a = i / 96 * TAU; L(g, cos(a) * 187, sin(a) * 187, cos(a) * 192, sin(a) * 192, 2); }
-    const s = 'BUREAU · OF · IMPOSSIBLE · REQUESTS · NIHIL · SINE · FORMA · '; g.font = `700 31px ${F.corm}`; g.textAlign = 'center'; g.textBaseline = 'middle'; const n = s.length; for (let i = 0; i < n; i++) { const a = i / n * TAU - PI / 2; g.save(); g.rotate(a + PI / 2); g.fillText(s[i], 0, -165); g.restore(); } }
-  g.save(); g.beginPath(); g.arc(0, 0, 134, 0, TAU); g.clip(); g.globalAlpha = .55; for (let i = 0; i < 90; i++) { const a = i / 90 * TAU; L(g, cos(a) * (i % 2 ? 92 : 78), -24 + sin(a) * (i % 2 ? 92 : 78), cos(a) * 170, -24 + sin(a) * 170, i % 2 ? 1 : 1.8); } g.globalAlpha = 1; g.restore();
-  // arch-bow
-  g.fillStyle = bg || PAPER; g.lineWidth = 5; g.beginPath(); g.moveTo(-62, 26); g.lineTo(-62, -42); g.arc(0, -42, 62, PI, 0); g.lineTo(62, 26); g.closePath(); g.fill(); g.stroke();
-  g.lineWidth = 2; g.beginPath(); g.moveTo(-46, 18); g.lineTo(-46, -42); g.arc(0, -42, 46, PI, 0); g.lineTo(46, 18); g.closePath(); g.stroke(); for (let i = 0; i <= 10; i++) { const a = PI + i / 10 * PI; L(g, cos(a) * 46, -42 + sin(a) * 46, cos(a) * 62, -42 + sin(a) * 62, 2); } for (const s of [-1, 1]) for (let i = 0; i < 4; i++) L(g, s * 46, -28 + i * 14, s * 62, -28 + i * 14, 1.6); g.fillStyle = ink; g.fillRect(-9, -112, 18, 16);
-  // receding threshold and keyhole
-  for (let i = 0; i < 14; i++) L(g, -44, -36 + i * 3.8, -44 + 26 - i * .5, -36 + i * 3.8, 1.1); for (let i = 0; i < 14; i++) L(g, 22, -36 + i * 3.8, 44, -36 + i * 3.8, 1.7);
-  g.beginPath(); g.arc(0, -40, 14, 0, TAU); g.fill(); g.beginPath(); g.moveTo(-6, -34); g.lineTo(-13, 8); g.lineTo(13, 8); g.lineTo(6, -34); g.fill();
-  // steps, shank, quill-bit
-  g.fillStyle = bg || PAPER; for (const [w, yy] of [[70, 26], [56, 35], [42, 44]]) { g.lineWidth = 3; g.beginPath(); g.rect(-w, yy, w * 2, 9); g.fill(); g.stroke(); }
-  g.beginPath(); g.rect(-8, 53, 16, 74); g.fill(); g.stroke(); L(g, 3, 54, 3, 126, 2);
-  g.lineWidth = 2.5; g.beginPath(); g.moveTo(8, 72); g.quadraticCurveTo(44, 58, 80, 74); g.quadraticCurveTo(60, 96, 30, 94); g.lineTo(8, 88); g.closePath(); g.fill(); g.stroke(); L(g, 8, 82, 76, 75, 2); for (let i = 0; i < 9; i++) { const q = 18 + i * 6.4; L(g, q, 81 - i * .6, q + 7, 68 + i * .3, 1.2); L(g, q, 81 - i * .6, q + 5, 91 - i * 1.1, 1.2); } g.beginPath(); g.rect(8, 100, 22, 8); g.rect(8, 112, 14, 8); g.fill(); g.stroke();
-  g.restore();
+// THE SEAL: an open eye inside the name of the office. One outline, printed in whatever ink is asked for.
+let outline;
+export function seal(g, x, y, R, ink = INK, bg = null) {
+  g.save(); g.translate(x, y); g.scale(R / 512, R / 512);
+  if (bg) { g.fillStyle = bg; g.beginPath(); g.arc(0, 0, 512, 0, TAU); g.fill(); }
+  g.translate(-512, -512); g.fillStyle = ink; g.fill(outline ||= new Path2D(EMBLEM)); g.restore();
 }
-export const sealURL = (ink = INK, r = 200, ring = 1) => { const c = document.createElement('canvas'); c.width = c.height = r * 2; seal(c.getContext('2d'), r, r, r - 2, ink, null, ring); return c.toDataURL(); };
+export const sealURL = (ink = INK, r = 256) => { const c = document.createElement('canvas'); c.width = c.height = r * 2; seal(c.getContext('2d'), r, r, r, ink); return c.toDataURL(); };
 
 const ROM = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
 export function clockFace(g, x, y, R, o = {}) {
@@ -53,5 +42,5 @@ export const paperBits = {
   calendar: (d = '32') => sheet(512, 640, (g, w, h) => { g.fillStyle = PAPER; g.fillRect(0, 0, w, h); border(g, 14, 14, w - 28, h - 28); g.fillStyle = RED; g.fillRect(30, 30, w - 60, 110); txt(g, 'OCTOBER', w / 2, 88, `66px ${F.fell}`, PAPER, 'center', 4); txt(g, d, w / 2, 350, `700 300px ${F.corm}`); txt(g, 'by special arrangement', w / 2, 560, `44px ${F.hand}`); }),
   portrait: () => sheet(640, 800, (g, w, h) => { g.fillStyle = '#4a3a2e'; g.fillRect(0, 0, w, h); g.strokeStyle = BRASS; border(g, 14, 14, w - 28, h - 28, 2); g.fillStyle = '#cbbb98'; g.beginPath(); g.ellipse(w / 2, h * .44, 210, 270, 0, 0, TAU); g.fill(); g.strokeStyle = INK; g.save(); g.clip(); hatchIn(g, 7, .7, 1.8, w / 2, h * .44, 340); g.fillStyle = '#3a302c'; g.beginPath(); g.moveTo(90, 640); g.quadraticCurveTo(150, 450, 262, 430); g.lineTo(378, 430); g.quadraticCurveTo(500, 450, 560, 640); g.fill(); g.fillStyle = PAPER; g.beginPath(); g.moveTo(278, 432); g.lineTo(320, 520); g.lineTo(362, 432); g.fill(); g.stroke(); g.fillStyle = '#d9c39c'; g.beginPath(); g.ellipse(320, 320, 82, 112, 0, 0, TAU); g.fill(); g.lineWidth = 4; g.stroke(); g.fillStyle = PAPER; g.fillRect(232, 270, 176, 92); g.lineWidth = 2; g.strokeRect(232, 270, 176, 92); txt(g, 'FACE WITHHELD', 320, 304, `600 19px ${F.mono}`); txt(g, 'Form 1, §2', 320, 334, `17px ${F.mono}`); g.fillStyle = '#6a5a4a'; g.beginPath(); g.ellipse(320, 210, 92, 34, 0, PI, 0); g.fill(); g.restore(); arc(g, w / 2, h * .44, 5, 0, 1, 1); g.fillStyle = BRASS; g.fillRect(140, 672, 360, 74); txt(g, 'A. VELL · FOUNDER', 320, 711, `700 34px ${F.corm}`); }),
   clocks: o => sheet(512, 512, (g) => clockFace(g, 256, 256, 252, o)),
-  sealTex: (ink, bg, ring) => sheet(1024, 1024, g => seal(g, 512, 512, 506, ink, bg, ring)),
+  sealTex: (ink, bg) => sheet(1024, 1024, g => seal(g, 512, 512, 510, ink, bg)),
 };
