@@ -31,7 +31,7 @@ export function drawFigure(I, C, pose, seed) {
     return { z, draw: () => {
       const prop = s > 0 ? p.pl : p.pr; if (prop && PROPS[prop].behind) PROPS[prop].draw(I, pts[2], C, p, s);
       if (kind !== 'none') I.hand(pts[2], pts[1], kind, C.skin, C.handS || 1);
-      I.tube(pts, C.slim ? [C.slW * .95, C.slW * .85, C.slW * .7] : [C.slW, C.slW * .92, C.slW * .98], C.sleeve || C.coat, { cap: 1 });
+      I.tube(pts, C.slim ? [C.slW * .95, C.slW * .85, C.slW * .7] : [C.slW * (C.puff || 1), C.slW * .92, C.slW * .98], C.sleeve || C.coat, { cap: 1 });
       const u = I.P(...w.map((v, i) => lerp(v, e[i], .1))), v = I.P(...w.map((x, i) => lerp(x, e[i], C.guard ? .85 : .24)));
       if (C.cuff) I.tube([u, v], [C.slW * (C.slim ? .78 : 1.02), C.slW * (C.guard ? .95 : 1)], C.cuff, { w: 1.3, dark: C.guard });
       if (prop && !PROPS[prop].behind) PROPS[prop].draw(I, pts[2], C, p, s);
@@ -72,7 +72,7 @@ function head(I, C, p, by) {
   // ears behind/over
   const ear = s => { const q = I.on(S, s * PI / 2, .5), d = -s * sin(hy); if (d < -.75) return; const k = max(.35, abs(cos(hy)) * .55 + max(0, d) * .75), w = 3 * UNIT * k * (h.ear || 1), H = 4.1 * UNIT * (h.ear || 1), o = []; for (let i = 0; i < 18; i++) { const t = i / 18 * 2 * PI; o.push([q[0] + cos(t) * w + s * cos(hy) * w * .5, q[1] + sin(t) * H * (sin(t) > 0 ? .85 : 1)]); } I.poly(o, C.skin, 1.4); I.pen([[q[0] + s * cos(hy) * w * .6 + w * .35, q[1] - H * .5], [q[0] + s * cos(hy) * w * .6 - w * .2, q[1]], [q[0] + s * cos(hy) * w * .6 + w * .1, q[1] + H * .4]], 1); };
   const earFar = sin(hy) > 0 ? 1 : -1; if (!h.noEar) { ear(earFar); if (abs(sin(hy)) < .5) ear(-earFar); }
-  I.turned(S, C.skin, { gap: 3, lw: .62, dark: -.2, w: 1.8 });
+  I.turned(S, C.skin, { gap: 3, lw: .62, dark: h.shade ?? -.2, w: 1.8 });
   if (!h.noEar && abs(sin(hy)) >= .5) ear(-earFar);
   // cheek hollow / wrinkles
   const w = (pts, lw = .9) => I.line(S, pts, lw);
@@ -91,7 +91,8 @@ function head(I, C, p, by) {
       const lo = []; for (let i = 1; i <= 7; i++) { const t = i / 8 * PI; lo.push([q[0] + cos(t) * ew, q[1] + sin(t) * eh]); } I.pen(lo, .8);
       if (h.lid && h.lid < 1) I.pen([[q[0] - ew, q[1] - eh * 1.6], [q[0], q[1] - eh * 2.1], [q[0] + ew, q[1] - eh * 1.5]], .9);
     } else I.pen([[q[0] - ew * 1.1, q[1]], [q[0], q[1] + 1.7 * es * .5], [q[0] + ew * 1.1, q[1]]], 2, 1);
-    if (h.lash) I.pen([[q[0] + s * ew, q[1] - eh * .4], [q[0] + s * ew * 1.5, q[1] - eh * 1.1]], 1.2);
+    if (h.lash === 1) I.pen([[q[0] + s * ew, q[1] - eh * .4], [q[0] + s * ew * 1.5, q[1] - eh * 1.1]], 1.2);
+    if (h.lash === 2) { const shut = p.open <= .15, H = Math.max(eh, .3); for (const f of v > .7 ? [s] : [Math.sign(sin(hy)) || s]) { const L = []; for (const [a, l] of [[.95, 3.4], [.55, 4.6], [.2, 5]]) { const bx = q[0] + f * cos(a) * ew * 1.1, b0 = shut ? q[1] + 1.5 : q[1] - sin(a) * H * 1.05; I.pen([[bx, b0], [bx + f * cos(a * .8) * l, b0 + (shut ? 1 : -1) * (.45 + sin(a)) * l * .75]], 1.4, 1); } if (!shut) { for (let i = 0; i <= 7; i++) { const t = PI + (f > 0 ? .3 + i / 7 * (PI - .35) : PI - .3 - i / 7 * (PI - .35)); L.push([q[0] + cos(t) * ew * 1.12, q[1] + sin(t) * eh * 1.1 - .5]); } I.pen(L, 2.5, 1); } } }
     if (h.bags) { I.pen([[q[0] - ew, q[1] + eh + 2.5], [q[0], q[1] + eh + 5], [q[0] + ew, q[1] + eh + 2]], 1); I.pen([[q[0] - ew * .7, q[1] + eh + 5.5], [q[0], q[1] + eh + 7.6], [q[0] + ew * .8, q[1] + eh + 5]], .8); }
     // brow
     const bq = I.on(S, az, eyeT + .115 + p.brow * .035 + (h.browUp || 0)), bw = ew * 1.35, tl = s * p.frown * 2.4 + s * (h.browSlope || 0) * 2;

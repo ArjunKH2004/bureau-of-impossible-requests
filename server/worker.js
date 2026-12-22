@@ -4,7 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 const ROOMS = ['street', 'reception', 'temporal', 'emotional', 'alternate', 'records', 'room4'];
 const FULL = 100, PER_IP = 12, NOTES = 300, STALE = 150e3; // people at once, tabs per address, notes kept, ms of silence
 const int = (n, L) => Number.isInteger(n) && n >= 0 && n < L, num = q => typeof q === 'string' && /^\d{4}$/.test(q) ? q : '', pos = n => Number.isFinite(n) && Math.abs(n) < 100;
-const CHECK = { on: v => v === 0 || v === 1, r: v => v === null || ROOMS.includes(v), x: pos, z: pos, d: v => ['f', 's', 'b'].includes(v), f: v => v === 0 || v === 1, q: v => v === '' || num(v) !== '', l: v => Array.isArray(v) && v.length === 10 && v.every(n => int(n, 20)), w: v => Array.isArray(v) && v.length === 3 && int(v[0], 6) && int(v[1], 1e6 + 2) && typeof v[2] === 'string' && /^[a-z0-9]{0,16}$/.test(v[2]) };
+const CHECK = { on: v => v === 0 || v === 1, r: v => v === null || ROOMS.includes(v), x: pos, z: pos, d: v => ['f', 's', 'b'].includes(v), f: v => v === 0 || v === 1, q: v => v === '' || num(v) !== '', l: v => Array.isArray(v) && v.length >= 10 && v.length <= 16 && v.every(n => int(n, 20)), w: v => Array.isArray(v) && v.length === 3 && int(v[0], 6) && int(v[1], 1e6 + 2) && typeof v[2] === 'string' && /^[a-z0-9]{0,16}$/.test(v[2]) };
 const clean = p => { const o = {}; if (p && typeof p === 'object') for (const k in CHECK) if (k in p && CHECK[k](p[k])) o[k] = p[k]; return o; };
 const hex = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
 
