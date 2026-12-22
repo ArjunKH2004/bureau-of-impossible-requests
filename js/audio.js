@@ -28,7 +28,8 @@ export const Sound = {
     let url = THEME; try { const r = await fetch(THEME); if (!r.ok) return; url = URL.createObjectURL(await r.blob()); } catch { } // held whole: not every host lets a player seek
     const P = [0, 1].map(() => { const a = new Audio(url); a.preload = 'auto'; c.createMediaElementSource(a).connect(mus); return a; }); let k = 0; const play = a => a.play().catch(() => { });
     P.forEach((a, i) => { a.ontimeupdate = () => { if (i === k && a.duration && a.currentTime > a.duration - OVERLAP) { k = 1 - i; P[k].currentTime = 0; play(P[k]); } }; a.onended = () => { if (i === k) { a.currentTime = 0; play(a); } }; });
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { c.resume(); play(P[k]); } else P.forEach(a => a.pause()); }); play(P[0]); this.players = P; },
+    /* the music carries on behind other tabs and windows; on a phone it stops, or it would play on in a pocket */ const phone = matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches;
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { c.resume(); if (P[k].paused) play(P[k]); } else if (phone) P.forEach(a => a.pause()); }); play(P[0]); this.players = P; },
 };
 const g = v => { const q = c.createGain(); q.gain.value = v; q.connect(master); return q; }, src = l => { const s = c.createBufferSource(); s.buffer = noise; s.loop = !!l; return s; }, filt = (t, f, q) => { const n = c.createBiquadFilter(); n.type = t; n.frequency.value = f; n.Q.value = q; return n; };
 const env = (v, a, d, t = 0) => { const n = c.createGain(); n.gain.value = 0; n.gain.setValueAtTime(0, now() + t); n.gain.linearRampToValueAtTime(v, now() + t + a); n.gain.exponentialRampToValueAtTime(.0001, now() + t + a + d); return n; };
