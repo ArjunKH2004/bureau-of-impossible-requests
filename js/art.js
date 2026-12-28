@@ -19,6 +19,20 @@ export function seal(g, x, y, R, ink = INK, bg = null) {
   if (bg) { g.fillStyle = bg; g.beginPath(); g.arc(0, 0, 512, 0, TAU); g.fill(); }
   g.translate(-512, -512); g.fillStyle = ink; g.fill(outline ||= new Path2D(EMBLEM)); g.restore();
 }
+// THE DECISION: one rubber stamp for every verdict. The emblem, the words, the office; the ink says which way it went.
+const VERDICT = [[/APPROVED|GRANTED|APPOINTED|ADMIT/, '#2b5a46'], [/PENDING|REQUIRED|REFERRED/, '#84530f'], [/./, RED]];
+export function stampCanvas(words, office) {
+  const W = 1200, H = 432, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), ink = VERDICT.find(v => v[0].test(words))[1]; g.fillStyle = g.strokeStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineWidth = 14; g.strokeRect(11, 11, W - 22, H - 22); g.lineWidth = 4; g.strokeRect(31, 31, W - 62, H - 62); seal(g, 216, H / 2, 158, ink); g.fillRect(402, 58, 4, H - 116);
+  // the words are broken wherever they can be printed largest
+  const w = words.split(' '), font = s => `700 ${s}px ${F.bask}`, wide = t => { g.font = font(100); return g.measureText(t).width / 100; }; let best = { s: 0 };
+  for (let m = 0; m < 1 << w.length - 1; m++) { const L = [w[0]]; for (let i = 1; i < w.length; i++) m >> i - 1 & 1 ? L.push(w[i]) : L[L.length - 1] += ' ' + w[i]; const s = Math.min(132, 690 / Math.max(...L.map(wide)), 226 / L.length / 1.08); if (s > best.s) best = { s, L }; }
+  const { s, L } = best; g.font = font(s); L.forEach((t, i) => g.fillText(t, 786, 176 + (i - (L.length - 1) / 2) * s * 1.08)); g.fillRect(446, 312, 680, 4); let k = 40; do g.font = `600 ${k}px ${F.mono}`; while (g.measureText(office).width > 680 && --k); g.fillText(office, 786, 353);
+  // a dry pad: the same specks each time for the same words
+  let r = 7; for (const x of words) r = r * 31 + x.charCodeAt(0) >>> 0; const n = () => (r = Math.imul(r, 1664525) + 1013904223 >>> 0) / 2 ** 32; g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 1500; i++) { g.globalAlpha = .35 + n() * .6; g.beginPath(); g.arc(n() * W, n() * H, .8 + n() ** 5 * 7, 0, TAU); g.fill(); } return c;
+}
+const PRINTS = {};
+export const stamp = (words, office) => `<div class="stamp" role="img" aria-label="Stamped: ${words.toLowerCase()}. ${office.replace('&', '&amp;')}"><img alt="" src="${PRINTS[words + office] ||= stampCanvas(words, office).toDataURL()}"></div>`;
 export const sealURL = (ink = INK, r = 256) => { const c = document.createElement('canvas'); c.width = c.height = r * 2; seal(c.getContext('2d'), r, r, r, ink); return c.toDataURL(); };
 
 const ROM = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
