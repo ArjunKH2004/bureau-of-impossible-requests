@@ -4,9 +4,36 @@
 <meta charset="utf-8">
 <title>Bureau of Impossible Requests</title>
 <meta name="claude:search" content="Bureau of Impossible Requests: a browser game and explorable 3D world drawn as an antique engraving. The player walks through an old government office as a visitor, talks to animated 2D paper characters, fills in application forms for impossible requests, waits for a decision and uncovers the institution's mystery. Other people playing at the same time appear in the same rooms, and visitors can pin notes for each other. Narrative adventure, exploration game, paper theatre.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/ui.css">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/three.core.min.js">
+<link rel="modulepreload" href="js/engrave.js">
+<link rel="modulepreload" href="js/rooms.js">
+<link rel="modulepreload" href="js/build.js">
+<link rel="modulepreload" href="js/art.js">
+<link rel="modulepreload" href="js/emblem.js">
+<link rel="modulepreload" href="js/figure.js">
+<link rel="modulepreload" href="js/reception.js">
+<link rel="modulepreload" href="js/cutaway.js">
+<link rel="modulepreload" href="js/guide.js">
+<link rel="modulepreload" href="js/docs.js">
+<link rel="modulepreload" href="js/look.js">
+<link rel="modulepreload" href="js/pen/rig.js">
+<link rel="modulepreload" href="js/pen/figure.js">
+<link rel="modulepreload" href="js/pen/cast.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/audio.js">
+<link rel="modulepreload" href="js/pages.js">
+<link rel="modulepreload" href="js/others.js">
+<link rel="modulepreload" href="js/cloud.js">
+<link rel="modulepreload" href="js/lost.js">
+<link rel="modulepreload" href="js/pen/things.js">
+<link rel="modulepreload" href="js/certificate.js">
+<link rel="modulepreload" href="js/story.js">
+<link rel="modulepreload" href="js/requests.js">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <meta name="author" content="K H Arjun">
@@ -20,7 +47,8 @@
 <div id="notes" aria-live="polite"></div>
 <div id="folk" role="status"></div>
 <div id="tabs"><button class="paper" id="bhelp">Help<kbd>H</kbd></button><button class="paper" id="bsound">Sound<kbd>M</kbd></button><button class="paper" id="bfolio">Folio<kbd>Tab</kbd></button></div>
-<section id="title" class="paper gone"><h1>Bureau of Impossible Requests</h1><p>A short mystery game. A strange government office already knows your name. Find out why.</p><div class="go"></div><div class="keys"><span class="mouse">Walk with WASD, the arrow keys, or a click on the floor. Press E, or click, to use things.</span><span class="tap">Tap the floor to walk. Tap a thing to use it.</span></div><div id="by"></div></section>
+<div id="ctl"><div id="pad" role="img" aria-label="Walking pad: drag to walk"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58"/><circle cx="60" cy="60" r="53"/><circle class="in" cx="60" cy="60" r="27"/><path d="M60 13 L68 26 H52 Z M60 107 L68 94 H52 Z M13 60 L26 52 V68 Z M107 60 L94 52 V68 Z"/></svg><i></i></div><button id="use" disabled>Use</button></div>
+<section id="title" class="paper gone"><h1>Bureau of Impossible Requests</h1><p>A short mystery game. A strange government office already knows your name. Find out why.</p><div class="go"></div><div class="keys"><span class="mouse">Walk with WASD, the arrow keys, or a click on the floor. Press E, or click, to use things.</span><span class="tap">Walk with the round pad, or tap the floor. Tap a thing to use it.</span></div><div id="by"></div></section>
 <div id="cap" class="paper" role="dialog" aria-live="polite"></div>
 <div id="desk"></div>
 <div id="dark" role="status" aria-live="polite"></div>

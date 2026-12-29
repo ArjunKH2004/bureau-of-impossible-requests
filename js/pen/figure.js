@@ -77,7 +77,7 @@ function head(I, C, p, by) {
   if (!h.noEar && abs(sin(hy)) >= .5) ear(-earFar);
   // cheek hollow / wrinkles
   const w = (pts, lw = .9) => I.line(S, pts, lw);
-  if (h.lines) for (const s of [-1, 1]) { w([[s * .34, .52], [s * .5, .42], [s * .5, .3]], 1); if (h.lines > 1) { w([[s * .3, .82], [s * .1, .83]], .7); w([[s * .3, .87], [s * .08, .875]], .7); w([[s * .8, .6], [s * .95, .63]], .7); w([[s * .8, .57], [s * .97, .57]], .7); } }
+  if (h.lines) for (const s of [-1, 1]) { w([[s * .4, .4], [s * .5, .34], [s * .49, .26]], .9); /* the fold beside the mouth, clear of the eye */ if (h.lines > 1) { w([[s * .3, .82], [s * .1, .83]], .7); w([[s * .3, .87], [s * .08, .875]], .7); w([[s * .8, .6], [s * .95, .63]], .7); w([[s * .8, .57], [s * .97, .57]], .7); } }
   if (h.gaunt) for (const s of [-1, 1]) for (let i = 0; i < 5; i++) w([[s * (.62 + i * .06), .48 - i * .035], [s * (.8 + i * .03), .4 - i * .035]], .9);
   if (h.freck) for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { const q = I.on(S, s * (.4 + (i % 3) * .14), .47 + (i > 2 ? .035 : 0)); if (q[3] > .2) { g.fillStyle = '#7a4a34'; g.fillRect(q[0], q[1], 1.5, 1.5); } }
   // ---- eyes
@@ -96,8 +96,8 @@ function head(I, C, p, by) {
     if (h.lash === 2) { const shut = p.open <= .15, H = Math.max(eh, .3); for (const f of v > .7 ? [s] : [Math.sign(sin(hy)) || s]) { const L = []; for (const [a, l] of [[.95, 3.4], [.55, 4.6], [.2, 5]]) { const bx = q[0] + f * cos(a) * ew * 1.1, b0 = shut ? q[1] + 1.5 : q[1] - sin(a) * H * 1.05; I.pen([[bx, b0], [bx + f * cos(a * .8) * l, b0 + (shut ? 1 : -1) * (.45 + sin(a)) * l * .75]], 1.4, 1); } if (!shut) { for (let i = 0; i <= 7; i++) { const t = PI + (f > 0 ? .3 + i / 7 * (PI - .35) : PI - .3 - i / 7 * (PI - .35)); L.push([q[0] + cos(t) * ew * 1.12, q[1] + sin(t) * eh * 1.1 - .5]); } I.pen(L, 2.5, 1); } } }
     if (h.bags) { I.pen([[q[0] - ew, q[1] + eh + 2.5], [q[0], q[1] + eh + 5], [q[0] + ew, q[1] + eh + 2]], 1); I.pen([[q[0] - ew * .7, q[1] + eh + 5.5], [q[0], q[1] + eh + 7.6], [q[0] + ew * .8, q[1] + eh + 5]], .8); }
     // brow
-    const bq = I.on(S, az, eyeT + .115 + p.brow * .035 + (h.browUp || 0)), bw = ew * 1.35, tl = s * p.frown * 2.4 + s * (h.browSlope || 0) * 2;
-    I.pen(I.curve([[bq[0] - bw, bq[1] + (s < 0 ? 1.5 : 0) + tl], [bq[0], bq[1] - 2.2], [bq[0] + bw, bq[1] + (s > 0 ? 1.5 : 0) - tl]]), h.browW || 2.4, 0, C.browCol || C.hair || INK); if (C.browCol || h.browOut) I.pen([[bq[0] - bw, bq[1] + 1 + tl], [bq[0], bq[1] - 3.4], [bq[0] + bw, bq[1] + 1 - tl]], .9);
+    const bq = I.on(S, az, eyeT + .115 + p.brow * .035 + (h.browUp || 0)), bw = ew * 1.35, x0 = I.face(S, -PI / 2, eyeT + .1)[0] + 3, x1 = I.face(S, PI / 2, eyeT + .1)[0] - 3, on = L => L.map(([x, y]) => [clamp(x, x0, x1), y]) /* never past the edge of the face */, tl = s * p.frown * 2.4 + s * (h.browSlope || 0) * 2;
+    I.pen(on(I.curve([[bq[0] - bw, bq[1] + (s < 0 ? 1.5 : 0) + tl], [bq[0], bq[1] - 2.2], [bq[0] + bw, bq[1] + (s > 0 ? 1.5 : 0) - tl]])), h.browW || 2.4, 0, C.browCol || C.hair || INK); if (C.browCol || h.browOut) I.pen(on([[bq[0] - bw, bq[1] + 1 + tl], [bq[0], bq[1] - 3.4], [bq[0] + bw, bq[1] + 1 - tl]]), .9);
   }
   // ---- mouth
   if (vis(0) > .05) {
@@ -120,13 +120,16 @@ function head(I, C, p, by) {
   // ---- hair: everything above a hairline drawn round the skull
   if (h.line) {
     const HS = mk((h.hairProf || prof).map(([y, a, b, c]) => [y * (y > 0 ? (h.vol || 1.08) : 1.02), a * (h.volW || 1.09) + .02, b * (h.volW || 1.09) + .02, c]));
-    const N = 34, low = [], hi = []; for (let i = 0; i <= N; i++) { const phi = lerp(PI / 2, -PI / 2, i / N), az = ((phi - hy + 3 * PI) % (2 * PI)) - PI, t = h.line(abs(az), az) + (h.tuft || 0) * sin(i * 2.3) * .02; low.push(I.face(HS, phi, clamp(t, .02, .97))); }
-    const tl = clamp(h.line(abs(((-PI / 2 - hy + 3 * PI) % (2 * PI)) - PI)), .02, .97), tr = clamp(h.line(abs(((PI / 2 - hy + 3 * PI) % (2 * PI)) - PI)), .02, .97);
-    for (let i = 0; i <= 14; i++) hi.push(I.face(HS, -PI / 2, lerp(tl, 1, i / 14))); for (let i = 14; i >= 0; i--) hi.push(I.face(HS, PI / 2, lerp(tr, 1, i / 14)));
+    // roots sit on the skull itself, so no bare strip shows between hair and forehead; the hairline is softened, and closes just behind the ear
+    const at0 = (a, az) => { const b = a > 1.84 ? a + clamp((a - 1.84) / .22) * .45 : a; return h.line(b, az < 0 ? -b : b); }, root = az => { const a = abs(az); let t = 0; for (const d of [-.12, -.06, 0, .06, .12]) t += at0(abs(a + d), az) / 5; return clamp(t + max(0, t - .5) * ((h.vol || 1.08) - 1) * .5, .02, .97); }, wrap = phi => ((phi - hy + 3 * PI) % (2 * PI)) - PI;
+    const N = 48, low = [], hi = []; for (let i = 0; i <= N; i++) { const phi = lerp(PI / 2, -PI / 2, i / N), t = root(wrap(phi)) + (h.tuft || 0) * sin(i * 2.3) * .02; low.push(I.face(S, phi, clamp(t, .02, .97))); }
+    const tl = root(wrap(-PI / 2)), tr = root(wrap(PI / 2));
+    const rise = (phi, t0, i) => { const t = lerp(t0, 1, i / 14), a = I.face(S, phi, t), b = I.face(HS, phi, t), k = clamp(i / 5), e = k * k * (3 - 2 * k); return [lerp(a[0], b[0], e), lerp(a[1], b[1], e)]; }; // lifts away from the skull gradually
+    for (let i = 0; i <= 14; i++) hi.push(rise(-PI / 2, tl, i)); for (let i = 14; i >= 0; i--) hi.push(rise(PI / 2, tr, i));
     const spiky = (h.wild || 0), hh = hi.map((q, i) => { const c0 = at(0, .3, 0), d = [q[0] - c0[0], q[1] - c0[1]], k = 1 + (i % 2 ? spiky : 0) * (.6 + .4 * sin(i * 5)); return [c0[0] + d[0] * k, c0[1] + d[1] * k]; });
     const o = [...low, ...hh]; g.beginPath(); o.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fillStyle = C.hair; g.fill(); g.save(); g.clip();
     const crown = I.on(HS, h.part ?? PI, .93); // strands fall from the crown/parting
-    for (let i = 0; i <= 46; i++) { const phi = lerp(-PI / 2, PI / 2, i / 46), e = I.face(HS, phi, .1), m = I.face(HS, phi * .96, .72), k = .5 + .6 * clamp(sin(phi) + .3); I.pen(I.curve([crown, m, e]), (i % 3 ? .8 : 1.3) * k + .2, 1, h.strand || INK); }
+    for (let i = 0; i <= 46; i++) { const phi = lerp(-PI / 2, PI / 2, i / 46), e = I.face(HS, phi, .1), m = I.face(HS, phi * .96, .72), k = .5 + .6 * clamp(sin(phi) + .3); I.pen(I.curve([crown, m, I.face(HS, phi * .99, .42), e]), (i % 3 ? .8 : 1.3) * k + .2, 1, h.strand || INK); }
     g.restore(); I.pen(low, 1.4, 1); I.pen(hh, 1.7, 1);
   }
   if (h.front) h.front(I, S, p, at, mk, hy);

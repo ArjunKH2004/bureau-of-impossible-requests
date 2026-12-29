@@ -1,6 +1,7 @@
 // Hand-authored plates: the seal, clock faces, signage, notices and charts, drawn with the same pen everywhere.
 import * as THREE from '../vendor/three.module.min.js';
 import { EMBLEM } from './emblem.js';
+import { sheetURL } from './figure.js';
 export const INK = '#2a1f1b', PAPER = '#e9e0cc', GREEN = '#2f4d42', RED = '#8d3338', BRASS = '#b58a50', PARCH = '#d8c9a9', SAGE = '#a5a58d';
 const { PI, sin, cos, max, min, floor, abs } = Math, TAU = PI * 2;
 export const F = { fell: '"IM Fell Double Pica SC"', corm: '"Cormorant Garamond"', bask: '"Libre Baskerville"', mono: '"IBM Plex Mono"', hand: '"La Belle Aurore"' };
@@ -59,13 +60,13 @@ export const paperBits = {
     const draw = g => {
       g.fillStyle = '#4a3a2e'; g.fillRect(0, 0, W, H); g.strokeStyle = BRASS; border(g, 14, 14, W - 28, H - 28, 2);
       const [a, x] = cv(); x.fillStyle = '#cbbb98'; x.fillRect(0, 0, W, H); x.strokeStyle = INK; hatchIn(x, 7, .7, 1.8, W / 2, cy, 340);
-      if (im) { x.imageSmoothingQuality = 'high'; x.drawImage(im, 92, 36, 160, 214, 320 - 82 * 2.65, 96, 160 * 2.65, 214 * 2.65);
+      if (im) { x.imageSmoothingQuality = 'high'; const z = im.width / 2560; x.drawImage(im, 92 * z, 36 * z, 160 * z, 214 * z, 320 - 82 * 2.65, 96, 160 * 2.65, 214 * 2.65);
         const [b, y] = cv(); for (let k = 0; k < 26; k++) { y.globalAlpha = 1 / (k + 1); const u = k / 25 * 2 - 1; for (let q = 0; q < H; q += 4) y.drawImage(a, 0, q, W, 4, u * 24 + sin(q * .04) * 26 + sin(q * .17) * 6, q + u * 9, W, 4); } /* dragged sideways, in waves */
         y.globalAlpha = 1; y.globalCompositeOperation = 'destination-in'; const m = y.createRadialGradient(0, 0, 88, 0, 0, 124); m.addColorStop(0, '#000'); m.addColorStop(1, '#0000'); y.translate(330, 384); y.scale(1.02, .86); y.fillStyle = m; y.fillRect(-W, -H, W * 2, H * 2); x.drawImage(b, 0, 0); }
       x.globalAlpha = .2; x.fillStyle = '#6a4d30'; x.fillRect(0, 0, W, H);
       g.save(); g.beginPath(); g.ellipse(W / 2, cy, 210, 270, 0, 0, TAU); g.clip(); g.drawImage(a, 0, 0); g.restore(); g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.ellipse(W / 2, cy, 210, 270, 0, 0, TAU); g.stroke();
       g.fillStyle = BRASS; g.fillRect(140, 672, 360, 74); txt(g, 'A. VELL · FOUNDER', 320, 711, `700 34px ${F.corm}`); }, t = sheet(W, H, draw);
-    const p = new Image(); p.onload = () => { im = p; t.redraw(draw); }; p.src = 'assets/sprites/quist.webp'; return t; },
+    const p = new Image(); p.onload = () => { im = p; t.redraw(draw); }; p.src = sheetURL('quist'); return t; },
   clocks: o => sheet(512, 512, (g) => clockFace(g, 256, 256, 252, o)),
   sealTex: (ink, bg) => sheet(1024, 1024, g => seal(g, 512, 512, 510, ink, bg)),
 };

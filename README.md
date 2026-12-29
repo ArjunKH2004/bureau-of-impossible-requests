@@ -6,34 +6,49 @@
 
 **A short mystery game for the browser. A strange government office already knows your name. Find out why.**
 
-[**Play it now**](https://bureau-of-impossible-requests.pages.dev/) · nothing to install, no account
+[**Play it now**](https://bureau-of-impossible-requests.pages.dev/) · computer or phone, nothing to install, no account
 
 ![The Bureau's front steps in the rain, with the title below](docs/title.jpg)
 
 </div>
 
-You sign the register at a strange office and find that you signed it once before, in 1871. Three departments each hold one piece of the answer: when, why, and what if.
+You sign the register at a strange office, and find that you signed it once before, in 1871.
 
-It is an office that takes applications for things nobody can grant: an afternoon back, an apology from yourself, permission to have been on time yesterday. You fill in the form. You wait. Somebody reads it, and a decision comes back.
+The Bureau takes applications for things nobody can grant: an afternoon back, an apology from yourself, permission to have been on time yesterday. You fill in the form. You wait. Somebody reads it, and a decision comes back.
 
-Everything is drawn like an engraving: a 3D building made of ink lines, with people in it who are drawn by code, one frame at a time.
+Three departments each hold one piece of your own answer:
 
-| | |
-| --- | --- |
-| ![The main hall](docs/reception.jpg) | ![The Department of Temporal Affairs](docs/temporal.jpg) |
-| ![The canteen and its lost property shelf](docs/canteen.jpg) | ![A form, with the office cat sitting on it](docs/form.jpg) |
+| Department | What it knows | Who to ask |
+| --- | --- | --- |
+| **Temporal Affairs** | When | Mr Tace, a tired clerk |
+| **Emotional Affairs** | Why | Miss Marrow |
+| **Alternate Outcomes** | What if | Mr Larkwood, and also Mr Larkwood |
+
+![The main hall, with its red carpet, its great clock and the reception desk](docs/reception.jpg)
+
+## Who works here
+
+![Eleven members of staff in a row, from the receptionist to the office cat](docs/staff.png)
+
+Mrs Thrane at reception, Mr Tace, Miss Marrow, Dr Caul, Mr Larkwood, Mr Hob, Mr Moll, Mrs Ottery of the canteen, the courier, Mr Quist, who is waiting, and Blotter, who is a cat.
+
+Every one of them is drawn by code, one frame at a time, and so are you.
 
 ## What is in it
 
 - **A complete short story**, with a beginning, a secret and an ending.
-- **15 impossible requests** in three departments. Many decisions change with your answers.
-- **Your own character**: build, face, hair, clothes and more, drawn from the choices you make.
+- **15 impossible requests.** Many decisions change with your answers.
+- **Your own character**: build, face, hair, clothes and more.
 - **Ten lost things** to find, and a shelf in the canteen to put them on.
-- **Blotter**, the office cat, who will sit on your form.
-- **Other people.** Visitors who are playing now appear in the building. You can greet them, wave, stamp each other's cards, share a bench, and leave notes on the board.
+- **Other people.** Visitors who are playing now appear in the building. You can greet them, wave, share a bench, and leave notes on the board.
 - **A certificate** of your request and its decision, to save or share.
 
 Only the story and one request are needed to finish. The rest is there if you like it.
+
+| | |
+| --- | --- |
+| ![The Department of Temporal Affairs](docs/temporal.jpg) | ![The canteen and its lost property shelf](docs/canteen.jpg) |
+| ![A form, with the office cat sitting on it](docs/form.jpg) | <p align="center"><img src="docs/phone.jpg" width="230" alt="The game on a phone, with a round pad to walk and a round button to use things"></p> |
 
 ## How to play
 
@@ -41,9 +56,9 @@ Follow the slip marked **Next**. It says what to do, and a red marker shows you 
 
 | | Computer | Phone |
 | --- | --- | --- |
-| Walk | `W` `A` `S` `D`, arrow keys, or click the floor | Tap the floor |
+| Walk | `W` `A` `S` `D`, arrow keys, or click the floor | Drag the round pad, or tap the floor |
 | Hurry | Hold `Shift` | |
-| Use or talk | `E`, or click the label | Tap the label |
+| Use or talk | `E`, or click the label | Tap the round button, or the thing itself |
 | Your papers | `Tab` | Folio |
 | Turn a page | `←` `→`, or Next | Swipe, or Next |
 | Wave | `V` | Greet somebody, then choose it |
@@ -72,7 +87,12 @@ cd bureau-of-impossible-requests
 npm start
 ```
 
-Then open <http://localhost:8080>. This runs the game for one person. To try it with the live room, start each of these in its own terminal and open <http://localhost:8788>:
+Then open <http://localhost:8080>. This runs the game for one person.
+
+<details>
+<summary><b>Run it with other visitors</b></summary>
+
+To try it with the live room, start each of these in its own terminal and open <http://localhost:8788>:
 
 ```bash
 npx wrangler@4 dev -c server/wrangler.toml --port 8790
@@ -82,7 +102,10 @@ npx wrangler@4 dev -c server/wrangler.toml --port 8790
 npx wrangler@4 pages dev --port 8788
 ```
 
-## Put it online
+</details>
+
+<details>
+<summary><b>Put it online</b></summary>
 
 The site and its live room run on [Cloudflare](https://www.cloudflare.com). You need Node.js 22 or later and a Cloudflare account. Run these in the project folder, in order:
 
@@ -106,12 +129,20 @@ The second command creates the live room. The last one puts up the website and c
 
 Any host for static files will also do, but then there are no other visitors.
 
+</details>
+
 ## How it works
 
 - **No framework and no build.** Plain JavaScript modules, with [three.js](https://threejs.org) included in `vendor/`.
 - **The engraving** is a renderer of its own (`js/engrave.js`). It shades with hatching instead of grey, inks the edges, and prints the result on paper.
 - **The people** are drawn by a small pen program (`js/pen/`). Staff are drawn ahead of time and stored in `assets/sprites/`. Your character is drawn in your browser by the same code.
 - **The live room** is one Cloudflare Durable Object (`server/worker.js`). It passes on where people stand and stores one note per person. It checks every field against short fixed lists, and drops anything else.
+- **It adapts to the device.** Phones load half-size drawings, and the picture gets a little coarser when a device cannot keep up.
+
+[GAME.md](GAME.md) describes the whole game, room by room. It gives away the ending.
+
+<details>
+<summary><b>Where things are, and the tools</b></summary>
 
 | Path | What it holds |
 | --- | --- |
@@ -126,8 +157,6 @@ Any host for static files will also do, but then there are no other visitors.
 | `js/audio.js` | Sound effects and music, with the volumes at the top |
 | `functions/`, `server/` | The live room on Cloudflare |
 | `tools/` | Drawing the staff, and scripted playthroughs |
-
-### Working on it
 
 The tools need [Playwright](https://playwright.dev). `bake` redraws staff pictures after a change in `js/pen/`. `play.mjs` walks through parts of the game and saves screenshots to the folder in `OUT`:
 
@@ -144,6 +173,8 @@ OUT=/tmp node tools/play.mjs request
 ```bash
 node tools/fit.mjs 1280x720 390x700
 ```
+
+</details>
 
 ## Credits
 

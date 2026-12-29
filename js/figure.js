@@ -3,14 +3,12 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { spriteMat, shadeMat, U } from './engrave.js';
 const UNIT = 2.3, BASE = 462, W = 320 / UNIT / 100, H = 480 / UNIT / 100, FOOT = (480 - BASE) / UNIT / 100;
+export const small = matchMedia('(pointer:coarse)').matches, sheetURL = id => `assets/sprites/${small ? 'half/' : ''}${id}.webp`; // phones hold every sheet at half size: a quarter of the memory
 let META = null; const cache = new Map();
 export async function sheetMeta() { return META ||= await (await fetch('assets/sprites/sheets.json')).json(); }
 const redrawn = new Map(); // sheets drawn on this machine from the visitor's own description
 export function setSheet(id, tex) { redrawn.get(id)?.dispose(); tex ? redrawn.set(id, tex) : redrawn.delete(id); }
-export async function loadSheet(id) { await sheetMeta(); if (redrawn.has(id)) return { tex: redrawn.get(id), meta: META[id] }; if (cache.has(id)) return cache.get(id); const p = new THREE.TextureLoader().loadAsync(`assets/sprites/${id}.webp`).then(t => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return { tex: t, meta: META[id] }; }); cache.set(id, p); return p; }
-const small = matchMedia('(pointer:coarse)').matches; // a crowd at full size is more than a phone can hold
-export const crowdKey = id => small ? id + '-half' : id;
-export async function loadCrowd(id) { const k = crowdKey(id); if (k === id) return loadSheet(id); await sheetMeta(); if (!cache.has(k)) cache.set(k, new THREE.ImageLoader().loadAsync(`assets/sprites/${id}.webp`).then(im => { const cv = document.createElement('canvas'); cv.width = im.width / 2; cv.height = im.height / 2; const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, cv.width, cv.height); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return { tex: t, meta: META[id] }; })); return cache.get(k); }
+export async function loadSheet(id) { await sheetMeta(); if (redrawn.has(id)) return { tex: redrawn.get(id), meta: META[id] }; if (cache.has(id)) return cache.get(id); const p = new THREE.TextureLoader().loadAsync(sheetURL(id)).then(t => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return { tex: t, meta: META[id] }; }); cache.set(id, p); return p; }
 export async function keepOnly(ids) { for (const [id, p] of [...cache]) if (!ids.includes(id)) { cache.delete(id); (await p).tex.dispose(); } }
 
 export class Figure {

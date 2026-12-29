@@ -4,7 +4,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { use as cloud } from './cloud.js';
 import * as Look from './look.js';
-import { Figure, loadSheet, sheetMeta } from './figure.js';
+import { Figure, loadSheet, sheetMeta, sheetURL } from './figure.js';
 export const SAY = ['Hello.', 'Follow me.', 'Look at this.', 'Did you see that?', 'Good luck with your form.', 'Thank you.'];
 export const ABOUT = ['The tall clock', 'The old photograph', 'Mrs Thrane', 'The free-standing door', 'The printing engine', 'The quiet person on the stairs', 'My request', 'The rain'];
 export const THINK = ['is worth a second look.', 'was kinder than I expected.', 'made me laugh.', 'made me miss somebody.', 'is not what it says it is.', 'is waiting for you.'];
@@ -20,7 +20,7 @@ function sheetFor(look) {
   drawn.set(key, p); return p;
 }
 // until that is ready they wear the Bureau's standard overcoat, so that nobody is ever here and unseen
-let coat = null; const plain = () => coat ||= Promise.all([new THREE.TextureLoader().loadAsync('assets/sprites/visitor.webp'), sheetMeta()]).then(([t, m]) => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return { tex: t, meta: m.visitor }; }).catch(e => { coat = null; throw e; });
+let coat = null; const plain = () => coat ||= Promise.all([new THREE.TextureLoader().loadAsync(sheetURL('visitor')), sheetMeta()]).then(([t, m]) => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return { tex: t, meta: m.visitor }; }).catch(e => { coat = null; throw e; });
 const trim = used => { for (const [k, p] of drawn) { if (drawn.size <= MAX + 4) break; if (!used.has(k)) { drawn.delete(k); p.then(s => s.tex.dispose(), () => { }); } } };
 
 export class Others {

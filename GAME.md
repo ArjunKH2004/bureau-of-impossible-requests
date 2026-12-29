@@ -108,9 +108,9 @@ The building has its own quiet sounds, such as rain, pipes, doors and distant fo
 
 | | Computer | Phone |
 | --- | --- | --- |
-| Walk | `W` `A` `S` `D`, arrow keys, or click the floor | Tap the floor |
+| Walk | `W` `A` `S` `D`, arrow keys, or click the floor | Drag the round pad, or tap the floor |
 | Hurry | Hold `Shift` | |
-| Use or talk | `E`, or click the label | Tap the label |
+| Use or talk | `E`, or click the label | Tap the round button, or the thing itself |
 | Folio | `Tab` | Folio button |
 | Turn a page | `←` `→`, or Next | Swipe, or Next |
 | Wave | `V` | Greet somebody, then choose it |

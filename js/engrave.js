@@ -120,6 +120,7 @@ export function shadeMat(map, cell, flip) {
     fragmentShader: COMMON + `uniform sampler2D map; void main(){ float a=textureLod(map,vU,2.).a; float foot=1.-smoothstep(.6,1.,length((vC.xy-vec2(.5,.035))*vec2(3.4,26.))); if(max(a*(1.-vC.y*.8),foot)<.34) discard; vec2 w=vW.xz; float l=cuts(w.y+w.x*.35); if(l>.62-vC.y*.3) discard; g0=vec4(.17,.13,.115,.6); g1=vec4(.5,1.,.5,1.); g3=vec4(1.-uOp); g2=vec4(1.,1.,1.,0.); }` });
 }
 
+const V4 = new THREE.Vector4(), V4M = new THREE.Matrix4(), AO = matchMedia('(pointer:coarse)').matches ? 6 : 10; // samples of the shading in corners
 const DEPTHMAT = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide });
 export class Press {
   constructor(canvas) {
@@ -147,7 +148,7 @@ void main(){
   if(sky){ float k=smoothstep(.2,1.05,v.y)*.55; float l=abs(fract((sp.y+ns(sp*.012)*14.)/6.)-.5)*2.; col=mix(uPaper,INK,.75*smoothstep(k+.12,k-.12,l)*step(.04,k)); }
   else {
     float ao=0.; 
-    if(!spr){ vec3 P=vp(u,d), N=normalize(mat3(uV)*(g.xyz*2.-1.)); float rad=.75/d; for(int i=0;i<10;i++){ float an=float(i)*2.399+.6, rr=rad*sqrt((float(i)+.6)/10.); vec2 q=u+vec2(cos(an)*uRes.y/uRes.x,sin(an))*rr; if(texture(t1,q).a>.99) continue; vec3 D=vp(q,dep(q))-P; float l=length(D); ao+=max(0.,dot(N,D)/(l+.02)-.12)*smoothstep(1.3,.35,l); } ao=min(1.,ao/4.6); }
+    if(!spr){ vec3 P=vp(u,d), N=normalize(mat3(uV)*(g.xyz*2.-1.)); float rad=.75/d; for(int i=0;i<${AO};i++){ float an=float(i)*2.399+.6, rr=rad*sqrt((float(i)+.6)/${AO}.); vec2 q=u+vec2(cos(an)*uRes.y/uRes.x,sin(an))*rr; if(texture(t1,q).a>.99) continue; vec3 D=vp(q,dep(q))-P; float l=length(D); ao+=max(0.,dot(N,D)/(l+.02)-.12)*smoothstep(1.3,.35,l); } ao=min(1.,ao/${(AO * .46).toFixed(2)}); }
     float L=a.a*2.*(1.-.62*ao); float fog=clamp((d-uFog.x)/(uFog.y-uFog.x),0.,1.); fog=1.-(1.-fog)*(1.-fog*.4);
     L=mix(L,1.05,fog*.62);
     float s1=.47*smoothstep(.98,.36,L), s2=.46*smoothstep(.56,.14,L), s3=.46*smoothstep(.32,.04,L), aa=.2;
@@ -179,11 +180,14 @@ void main(){ vec3 c=soft(t); if(uVeil>0.){ float k=texture(tV,v).r; for(int i=0;
     U.uKeyDir.value.copy(dir).normalize(); const l = this.lc; l.position.copy(c).addScaledVector(U.uKeyDir.value, 45); l.lookAt(c); l.left = l.bottom = -R; l.right = l.top = R; l.updateProjectionMatrix(); l.updateMatrixWorld(); U.uShadowM.value.multiplyMatrices(l.projectionMatrix, l.matrixWorldInverse);
     const hid = []; scene.traverse(o => { if (o.userData.noShade && o.visible) { hid.push(o); o.visible = false; } }); const sm = this.sh.depthTexture; U.uShadow.value = null; scene.overrideMaterial = DEPTHMAT; this.r.setRenderTarget(this.sh); this.r.clear(); this.r.render(scene, l); scene.overrideMaterial = null; U.uShadow.value = sm; hid.forEach(o => o.visible = true); this.r.setRenderTarget(null);
   }
+  // the part of the page the obstacles cover, in pixels: only that much has to be printed a second time
+  patch(cam, L) { const { x: W, y: H } = this.uni.uRes.value, m = V4M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); let a = 1, b = 1, c = -1, d = -1; for (const o of L) { const p0 = o.n?.fig.group.position, B = p0 ? [p0.x - .75, p0.y, p0.z, p0.x + .75, p0.y + 2.2, p0.z] : o.b; if (!B || !(B[0] <= B[3])) return [0, 0, W, H]; for (let i = 0; i < 8; i++) { const p = V4.set(B[i & 1 ? 3 : 0], B[i & 2 ? 4 : 1], B[i & 4 ? 5 : 2], 1).applyMatrix4(m); if (p.w < .05) return [0, 0, W, H]; const x = p.x / p.w, y = p.y / p.w; a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } }
+    const g = 14, X = Math.max(0, Math.floor((a * .5 + .5) * W) - g), Y = Math.max(0, Math.floor((b * .5 + .5) * H) - g); return [X, Y, Math.max(1, Math.min(W, Math.ceil((c * .5 + .5) * W) + g) - X), Math.max(1, Math.min(H, Math.ceil((d * .5 + .5) * H) + g) - Y)]; }
   // veiled: obstacles ({meshes}) less than solid. The view is printed once without them and once with, then blended.
   render(scene, cam, veiled = []) {
     const u = this.uni, r = this.r; u.uNF.value.set(cam.near, cam.far); u.uPI.value.copy(cam.projectionMatrixInverse); u.uV.value.copy(cam.matrixWorldInverse);
     const print = to => { r.setRenderTarget(this.rt); r.render(scene, cam); this.qm.material = this.pm; r.setRenderTarget(to); r.render(this.qs, this.qc); };
-    if (veiled.length) { const M = veiled.flatMap(o => o.meshes).filter(m => m.visible); for (const m of M) m.visible = false; print(this.bare); for (const m of M) m.visible = true; }
+    if (veiled.length) { const M = veiled.flatMap(o => o.meshes).filter(m => m.visible); for (const m of M) m.visible = false; const q = this.patch(cam, veiled); for (const t of [this.rt, this.bare]) { t.scissor.set(...q); t.scissorTest = true; } print(this.bare); this.rt.scissorTest = this.bare.scissorTest = false; for (const m of M) m.visible = true; }
     print(this.out); this.fm.uniforms.uVeil.value = veiled.length ? 1 : 0; this.qm.material = this.fm; r.setRenderTarget(null); r.render(this.qs, this.qc);
   }
 }

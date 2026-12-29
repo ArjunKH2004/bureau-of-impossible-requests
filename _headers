@@ -1,0 +1,5 @@
+# Drawings, music, fonts and the 3D library rarely change: kept for a day, then refreshed quietly
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/vendor/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
