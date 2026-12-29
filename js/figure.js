@@ -3,9 +3,10 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { spriteMat, shadeMat, U } from './engrave.js';
 const UNIT = 2.3, BASE = 462, W = 320 / UNIT / 100, H = 480 / UNIT / 100, FOOT = (480 - BASE) / UNIT / 100;
-export const small = matchMedia('(pointer:coarse)').matches, sheetURL = id => `assets/sprites/${small ? 'phone/' : ''}${id}.webp`; // phones hold every sheet at three-quarter size: about half the memory
+const ART = 15; // raise this whenever the sheets are redrawn, or browsers go on using the old ones
+export const small = matchMedia('(pointer:coarse)').matches, sheetURL = id => `assets/sprites/${small ? 'phone/' : ''}${id}.webp?v=${ART}`; // phones hold every sheet at three-quarter size: about half the memory
 let META = null; const cache = new Map();
-export async function sheetMeta() { return META ||= await (await fetch('assets/sprites/sheets.json')).json(); }
+export async function sheetMeta() { return META ||= await (await fetch('assets/sprites/sheets.json?v=' + ART)).json(); }
 const redrawn = new Map(); // sheets drawn on this machine from the visitor's own description
 export function setSheet(id, tex) { redrawn.get(id)?.dispose(); tex ? redrawn.set(id, tex) : redrawn.delete(id); }
 export async function loadSheet(id) { await sheetMeta(); if (redrawn.has(id)) return { tex: redrawn.get(id), meta: META[id] }; if (cache.has(id)) return cache.get(id); const p = new THREE.TextureLoader().loadAsync(sheetURL(id)).then(t => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return { tex: t, meta: META[id] }; }); cache.set(id, p); return p; }
@@ -29,7 +30,7 @@ export class Figure {
     this.ft += dt; const hold = (this.a.dur?.[this.f] || 1) / this.a.fps * (1 + ((this.f * 7 + (this.o.seed || 0)) % 5 - 2) * .06);
     if (this.ft >= hold) { this.ft = 0; const last = this.f >= this.a.count - 1; if (this.a.hit !== undefined && this.f + 1 === this.a.hit) this.onhit?.();
       if (!last) this.f++; else if (this.once) { const th = this.then; this.once = false; this.then = null; if (this.a.hold) this.a = { ...this.a }; else this.play(this.base, { force: 1 }); th?.(); } else if (this.a.loop) { this.f = 0; if (this.name === 'walk' || this.name.startsWith('walk')) this.onstep?.(); } else if (!this.a.hold) this.play(this.base, { force: 1 }); if (this.name.startsWith('walk') && this.f === 4) this.onstep?.(); this.draw(); }
-    if (this.name === 'idle' || this.name === 'idleSide') { this.blinkIn -= dt; if (this.blinkIn < 0) { this.blinkIn = 2 + Math.random() * 4.5; this.play(this.name === 'idle' ? 'blink' : 'blinkSide', { once: 1, then: null }); } }
+    if (this.name === 'idle' || this.name === 'idleSide' || this.name === 'idleTilt') { this.blinkIn -= dt; if (this.blinkIn < 0) { this.blinkIn = 2 + Math.random() * 4.5; const n = this.name; this.play(n.replace('idle', 'blink'), { once: 1, then: () => this.play(n, { force: 1 }) }); /* eyes open again in the same pose */ } }
     if (this.busy || !this.o.mix) return; // autonomous life
     this.wait -= dt; if (this.wait < 0 && !this.once) { const r = Math.random(); let a = 0, pick = 'idle'; for (const [n, p] of this.o.mix) { a += p; if (r < a) { pick = n; break; } } if (this.meta.anims[pick]?.loop) { this.base = pick; this.play(pick); this.wait = 4 + Math.random() * 9; } else { this.play(pick, { once: 1 }); this.wait = 2 + Math.random() * 5; } }
   }

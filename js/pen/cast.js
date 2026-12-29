@@ -147,6 +147,7 @@ export function animations(id, C) {
     add('idleSide', [0, .6, 1, .5].map(b => f({ yaw: 78, breath: b })), 4, { loop: 1 }); add('blinkSide', [f({ yaw: 78, open: 0, breath: .3 })], 10);
     add('idleBack', [0, .6, 1, .5].map(b => f({ yaw: 180, breath: b })), 4, { loop: 1 });
     walk('walkFront', 0, hold); walk('walk', 80, hold); walk('walkBack', 180, hold);
+    if (id === 'visitor') { /* on the diagonal: half turned, to whichever side */ walk('walkFrontTilt', 18, hold); walk('walkBackTilt', 162, hold); add('idleTilt', [0, .6, 1, .5].map(b => f({ yaw: 18, breath: b })), 4, { loop: 1 }); add('blinkTilt', [f({ yaw: 18, open: 0, breath: .3 })], 10); add('idleBackTilt', [0, .6, 1].map(b => f({ yaw: 162, breath: b })), 3, { loop: 1 }); }
     add('turnFS', [f({ yaw: 42, head: 18 }), f({ yaw: 62, head: 10 })], 14); add('turnSB', [f({ yaw: 105, head: 18 }), f({ yaw: 132, head: 14 })], 14);
     add('reach', [f({ yaw: 40, hr: hr(6, 84, 14), kr: 'open' }), f({ yaw: 44, hr: hr(8, 100, 34), kr: 'point', lean: 4 })], 8, { hold: 1 });
     add('surprise', [f({ wide: 1, brow: 1, mouth: 'o', bob: 1 }), f({ wide: 1, brow: 1.8, mouth: 'O', bob: 3.5, hr: hr(-2, 112, 12), kr: 'open' })], 8, { hold: 1 });
