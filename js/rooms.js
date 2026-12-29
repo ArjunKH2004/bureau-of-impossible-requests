@@ -143,4 +143,7 @@ export const ROOMS = {
     Object.assign(S, { plate: ['Plate VIII', '14 October 1871'], bounds: [-7, -5.4, 7, 6.5], floor: (x, z) => z < -3.5 ? .16 : 0, cam: { off: [0, 1.9, 8.6], look: [0, 2.2, -5], fov: 42, x: .4 }, lights: [[6.2, 3.7, .2, 1.8]], amb: .46, key: .4, dir: [-.45, .7, .6], ctr: [0, 2, 0], R: 18, rain: 1.25, fog: [10, 38], spawn: { def: [-3.2, 4.6, 'b'] } });
   },
 };
+ROOMS.plot = S => { // the same ground, afterwards
+  ROOMS.s1871(S); S.photo = S.scene.add(plate(A.sheet(900, 620, () => { }), 1.2, .62, -6.2, 1.15, .79, {})).children.at(-1); Object.assign(S, { plate: ['Plate IX', 'No such place'], rain: 0, amb: .62, key: .8, spawn: { def: [0, -2.6, 'f'] } });
+};
 export function makeRoom(id) { const S = { id, scene: new THREE.Scene(), solids: [], items: [], npcs: [], lights: [] }; ROOMS[id](S); return S; }

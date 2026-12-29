@@ -162,10 +162,14 @@ The years pass in the dark. Then you are back on the street in front of the Bure
 
 > "Here. Come in. You're wet through."
 
-The rain stops. Inside, everyone you have met is lined up along the red carpet. Mrs Thrane hands you the decision on application 000001: **granted**.
+Inside, the clocks have stopped at ten past four. Everyone you have met is lined up along the red carpet. Each of them says goodbye, and once you have walked past, they are not there any more.
 
-Then she asks one small favour. Her post was temporary "until the visitor arrives", and she would like an afternoon off. Would you mind the desk? You take her place. It starts to rain, and a stranger comes in and asks where one goes to ask for something impossible. This time, you choose the answer.
+Mrs Thrane hands you the decision on application 000001: **granted**. Mr Vell goes home. She tells you that it was the only matter outstanding, that the Bureau is closed, and that you should not look round, as there will be nothing to see. The hall behind you is dark and empty.
 
-**The End**, a record of your visit, and the credits. You can stay in the building, or begin a new visit. "Live the ending again" is in the Visitor's Folio.
+You go out through the front doors, and there are no front doors. There is a fence, some undisturbed grass, and an old board: GROUND TO LET. Leaning on the fence is the staff photograph of 1871. The space where the unknown visitor should have stood is filled, and it is you. On the back, in your own handwriting: *"I asked. Somebody was there."* You do not remember writing it.
+
+> There is no record of a Bureau at this address. There is no record that anybody ever asked. You still have the photograph.
+
+**The End**, a record of your visit, and the credits. Nothing explains whether the Bureau was ever there. That is deliberate. Afterwards you can explore the building freely, "just as you remember it", or begin a new visit. "Live the ending again" is in the Visitor's Folio.
 
 </details>
