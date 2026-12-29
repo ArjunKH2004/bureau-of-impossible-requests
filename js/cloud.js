@@ -1,5 +1,7 @@
 // The same three services others.js expects from claude.ai (room, db, user), spoken to the Bureau's own server at /live.
 const KEY = 'bureau-key'; let link = null;
+/* kharjun.com/bir/ shows the same building, but the live room is only at the pages.dev address: everyone meets there */
+const HOST = /(^|\.)kharjun\.com$/.test(location.hostname) ? 'bureau-of-impossible-requests.pages.dev' : location.host;
 const key = () => { let k = null; try { k = localStorage.getItem(KEY); } catch { } if (!k) { k = crypto.randomUUID(); try { localStorage.setItem(KEY, k); } catch { } } return k; };
 function connect() {
   return new Promise(res => {
@@ -11,7 +13,7 @@ function connect() {
     /* never gives up: a line that fails while the site is being updated is tried again until it answers */
     const lost = w => { if (w !== ws) return; ws = null; id = null; P.clear(); tell(); clearTimeout(again); again = setTimeout(open, Math.min(10e3, 1000 * 2 ** Math.min(5, tries++)) * (.7 + Math.random() * .6)); };
     const open = () => {
-      clearTimeout(again); heard = Date.now(); const w = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/live`); w.onopen = () => w.send(JSON.stringify({ t: 'hi', k: key() }));
+      clearTimeout(again); heard = Date.now(); const w = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${HOST}/live`); w.onopen = () => w.send(JSON.stringify({ t: 'hi', k: key() }));
       w.onmessage = e => { if (w !== ws) return; heard = Date.now(); if (e.data === 'pong') return; const m = JSON.parse(e.data); if (m.t === 'hi') { id = m.id; who = m.who; tries = 0; P.clear(); for (const [k, p] of m.peers) P.set(k, p); notes = m.notes; if (Object.keys(mine).length) send({ t: 'p', p: mine }); if (!settled) { settled = 1; res({ room, db, user: { id: async () => who } }); } tell(); post(); } else if (m.t === 'p') { P.set(m.id, { ...P.get(m.id), ...m.p }); tell(); } else if (m.t === 'x') { P.delete(m.id); tell(); } else if (m.t === 'n') { notes = m.notes; post(); if (pinned && notes.some(n => n.id === who)) pinned(); } };
       w.onclose = () => lost(w);
     };

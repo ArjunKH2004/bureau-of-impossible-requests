@@ -232,8 +232,8 @@ let fn = 0, drew = 0, rest = 0; const size = () => { rest = 0; cam.aspect = inne
 /* sharpness. It gives way only when frames are truly slow, never below a clear picture, and it comes back */
 const pace = { top: small || (devicePixelRatio || 1) >= 1.8 ? 1 : 1.4, low: small || (devicePixelRatio || 1) >= 1.8 ? .7 : 1, cap: 9, L: [], good: 0, from: 0, off: false,
   set(k) { press.scale = k; this.L = []; this.good = 0; this.skip = 12; size(); },
-  see(ms) { if (this.off || window.__lock) return; if (ms > 120 || this.skip-- > 0) return; /* a hitch while something loads says nothing about the drawing */ if (this.L.push(ms) < 50) return;
-    const m = this.L.sort((a, b) => a - b)[25], k = press.scale; this.L = [];
+  see(ms) { if (this.off || window.__lock) return; if (this.skip-- > 0) return; this.sum = this.L.push(ms) > 1 ? this.sum + ms : ms; if (this.L.length < (this.sum > 2500 ? 15 : 50)) return;
+    /* the middle value: a hitch while something loads says nothing about the drawing */ const m = this.L.sort((a, b) => a - b)[this.L.length >> 1], k = press.scale; this.L = [];
     if (m > 25) { this.from ||= m; if (k > this.low) { this.cap = k; this.set(Math.max(this.low, k * .84)); } else if (m > this.from * .85) { this.off = true; this.set(this.top); } /* fewer pixels did not help, so the pixels were not the trouble */ }
     else if (m < 19 && k < this.top && ++this.good > 5) { const n = Math.min(this.top, k / .84); if (n < this.cap * .99) this.set(n); else if (!this.again) { this.again = 1; this.cap = 9; this.good = 0; } } } };
 press.scale = pace.top; try { localStorage.removeItem('bureau-px'); } catch { } addEventListener('resize', size); size();
