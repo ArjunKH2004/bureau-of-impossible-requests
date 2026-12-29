@@ -149,6 +149,7 @@ Any host for static files will also do, but then there are no other visitors.
 | `js/main.js` | The main loop: movement, camera, rooms, the cat, saves |
 | `js/engrave.js`, `js/cutaway.js` | The engraving, and fading what stands in front of you |
 | `js/build.js`, `rooms.js`, `reception.js`, `art.js` | The building and everything printed in it |
+| `js/cutscene.js` | The cutscene near the end |
 | `js/story.js`, `requests.js`, `docs.js` | Dialogue, applications and decisions, documents |
 | `js/lost.js`, `certificate.js` | Lost property and stamps, the certificate |
 | `js/look.js`, `js/pen/` | Your appearance, and the pen that draws every character |

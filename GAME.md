@@ -162,7 +162,7 @@ The years pass in the dark. Then you are back on the street in front of the Bure
 
 > "Here. Come in. You're wet through."
 
-Inside, the clocks have stopped at ten past four. Everyone you have met is lined up along the red carpet. Each of them says goodbye, and once you have walked past, they are not there any more.
+The walk to the desk is a cutscene, forty-four seconds long, seen from places the ordinary camera never goes. The great clock reaches ten past four and stops. The front doors open. Everyone you have met is lined up along the red carpet, and once you have walked past them, they are not there any more. It can be skipped.
 
 Mrs Thrane hands you the decision on application 000001: **granted**. Mr Vell goes home. She tells you that it was the only matter outstanding, that the Bureau is closed, and that you should not look round, as there will be nothing to see. The hall behind you is dark and empty.
 

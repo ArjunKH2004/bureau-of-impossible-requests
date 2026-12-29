@@ -130,3 +130,12 @@ fieldset.lk{margin:0;padding:4px 0;display:grid;grid-template-columns:112px minm
 #tabs{left:auto;top:calc(12px + var(--st));bottom:auto}#pad{bottom:calc(18px + var(--sb));width:116px;height:116px}#use{bottom:calc(26px + var(--sb))}
 #step{width:250px;padding:7px 13px 9px}#step b{float:left;margin:1px 8px 0 0;font-size:17px}#step span{font-size:16.5px;line-height:1.22}#notes{top:76px}#folk{left:calc(150px + var(--sl));right:auto;bottom:calc(20px + var(--sb));padding:4px 12px 5px}
 }
+
+/* the cutscene: two bars, a caption in the lower one, and a way out */
+body.film :is(#tag,#plate,#step,#point,#notes,#folk,#tabs,#ctl){display:none!important}
+#film{position:fixed;inset:0;z-index:12;--bar:11.5%;pointer-events:none}
+#film::before,#film::after{content:"";position:absolute;left:0;right:0;height:var(--bar);background:#1a1210}#film::before{top:0}#film::after{bottom:0}
+#film p{position:absolute;z-index:1;left:0;right:0;bottom:0;min-height:var(--bar);margin:0;padding:4px 20px;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:0 14px;color:#efe4c8;font:italic 500 clamp(17px,2.2vw,28px)/1.25 var(--corm);text-align:center;text-wrap:balance;opacity:0;transition:opacity .25s}#film p.on{opacity:1}
+#film b{color:#cda85a;font:400 .86em/1.2 var(--fell)}
+#film button{position:absolute;z-index:1;right:calc(10px + env(safe-area-inset-right));top:calc(var(--bar)/2);transform:translateY(-50%);min-width:64px;min-height:44px;color:#d8c9a9;font:400 18px var(--fell);pointer-events:auto}#film button:hover{color:#fff}#film button:focus-visible{outline-color:#cda85a;outline-offset:-4px}
+@media(max-width:600px){#film p{flex-direction:column;gap:4px;font-size:21px}}
