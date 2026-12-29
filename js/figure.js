@@ -3,7 +3,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { spriteMat, shadeMat, U } from './engrave.js';
 const UNIT = 2.3, BASE = 462, W = 320 / UNIT / 100, H = 480 / UNIT / 100, FOOT = (480 - BASE) / UNIT / 100;
-export const small = matchMedia('(pointer:coarse)').matches, sheetURL = id => `assets/sprites/${small ? 'half/' : ''}${id}.webp`; // phones hold every sheet at half size: a quarter of the memory
+export const small = matchMedia('(pointer:coarse)').matches, sheetURL = id => `assets/sprites/${small ? 'phone/' : ''}${id}.webp`; // phones hold every sheet at three-quarter size: about half the memory
 let META = null; const cache = new Map();
 export async function sheetMeta() { return META ||= await (await fetch('assets/sprites/sheets.json')).json(); }
 const redrawn = new Map(); // sheets drawn on this machine from the visitor's own description

@@ -107,7 +107,7 @@ export function spec(look) {
 const COLS = 8, breathe = () => new Promise(r => setTimeout(r));
 export const frames = look => { const C = spec(look), A = animations('visitor', C), list = [], at = {}; for (const [n, a] of Object.entries(A)) { at[n] = [list.length, a.frames.length, a.fps]; list.push(...a.frames); } return { C, list, at }; };
 let pen = null; export const draw = (F, i, x, X = 0, Y = 0) => { pen ||= new Illustrator(); drawFigure(pen, F.C, F.list[i], i + 1); pen.finish(x, X, Y); };
-const K = small ? .5 : 1, newSheet = n => { const c = document.createElement('canvas'); c.width = CELL_W * COLS * K; c.height = CELL_H * Math.ceil(n / COLS) * K; c.getContext('2d').scale(K, K); return c; };
+const K = small ? .75 : 1, newSheet = n => { const c = document.createElement('canvas'); c.width = CELL_W * COLS * K; c.height = CELL_H * Math.ceil(n / COLS) * K; c.getContext('2d').scale(K, K); return c; };
 // draw every frame into a sheet, a few at a time so the page stays awake
 export async function engrave(look, onProgress) { const F = frames(look), c = newSheet(F.list.length), x = c.getContext('2d'); let t = performance.now(); for (let i = 0; i < F.list.length; i++) { draw(F, i, x, i % COLS * CELL_W, (i / COLS | 0) * CELL_H); if (performance.now() - t > 30) { onProgress?.((i + 1) / F.list.length); await breathe(); t = performance.now(); } } return c; }
 export const texture = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return t; };

@@ -111,7 +111,7 @@ export function plateMat(map, { ink = .28, glow = .12, cut = .5, side = THREE.Fr
 export function spriteMat(map) {
   return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: { ...U, map: { value: map }, uCell: { value: new THREE.Vector4(0, 0, 1, 1) }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uFlip: { value: 0 }, uFade: { value: 1 } },
     vertexShader: `uniform vec4 uCell; uniform float uFlip; out vec3 vN,vW,vC,vA; out vec2 vU; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=vec3(0,0,1); vC=vec3(uv,0.); vA=vec3(0); vec2 q=vec2(mix(uv.x,1.-uv.x,uFlip),uv.y); vU=uCell.xy+q*uCell.zw; gl_Position=projectionMatrix*viewMatrix*w; }`,
-    fragmentShader: COMMON + `uniform sampler2D map; uniform vec3 uTint; uniform float uFade; void main(){ vec4 m=texture(map,vU); if(m.a<.55) discard; if(uFade<1.&&h1(floor(gl_FragCoord.xy/2.))>uFade) discard; float t=clamp(lit(normalize(vec3(.25,.35,1.))),.55,1.25)*(.86+.14*smoothstep(0.,.35,vC.y)); g0=vec4(m.rgb*uTint,clamp(t*.5,0.,1.)); g1=vec4(.5,.5,1.,1.); g3=vec4(1.-uOp); g2=vec4(1.,1.,1.,.0); }` });
+    fragmentShader: COMMON + `uniform sampler2D map; uniform vec3 uTint; uniform float uFade; void main(){ vec4 m=texture(map,vU,-.7); /* keep the pen lines crisp */ if(m.a<.55) discard; if(uFade<1.&&h1(floor(gl_FragCoord.xy/2.))>uFade) discard; float t=clamp(lit(normalize(vec3(.25,.35,1.))),.55,1.25)*(.86+.14*smoothstep(0.,.35,vC.y)); g0=vec4(m.rgb*uTint,clamp(t*.5,0.,1.)); g1=vec4(.5,.5,1.,1.); g3=vec4(1.-uOp); g2=vec4(1.,1.,1.,.0); }` });
 }
 // the figure's own silhouette, hatched onto the floor
 export function shadeMat(map, cell, flip) {

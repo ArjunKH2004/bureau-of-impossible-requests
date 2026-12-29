@@ -133,19 +133,20 @@ export function animations(id, C) {
   const breath = [0, .35, .8, 1, .85, .5, .15, 0];
   if (id === 'courier') {
     const cr = { hr: hr(6, 68, 17), hl: hl(-6, 68, 17), kr: 'hold', kl: 'hold', pl: 'files' };
-    add('idle', breath.slice(0, 4).map(b => ({ ...cr, breath: b })), 4); walk('walk', 72, cr, 8); walk('walkFront', 14, cr, 8); return A;
+    add('idle', breath.slice(0, 4).map(b => ({ ...cr, breath: b })), 4); walk('walk', 72, cr, 8); walk('walkFront', 0, cr, 8); return A;
   }
   function walk(n, yaw, o, N = 8) {
     const st = C.skirt || C.long ? 13 : 21 * (C.legY / 70), fr = [];
-    for (let i = 0; i < N; i++) { const a = i / N * 2 * PI, s = sin(a), c = cos(a), arm = 17 * s; fr.push({ ...o, yaw, fr: [s * st, Math.max(0, c) * 8], fl: [-s * st, Math.max(0, -c) * 8], bob: abs(c) * 2.4 - 1.2, lean: 2.5 * sin(yaw * PI / 180), head: -yaw * .12, nod: abs(c) * 2, hr: o.hr || [-(sw + 3), y - C.arm * 1.75 + abs(arm) * .15, -arm], hl: o.pl === 'case' ? [sw + 4.5, y - 52 + c * .8, arm * .28] : o.hl || [sw + 3, y - C.arm * 1.75 + abs(arm) * .15, arm] }); }
+    for (let i = 0; i < N; i++) { const a = i / N * 2 * PI, s = sin(a), c = cos(a), arm = 17 * s; fr.push({ ...o, yaw, fr: [s * st, Math.max(0, c) * 8], fl: [-s * st, Math.max(0, -c) * 8], bob: abs(c) * 2.4 - 1.2, lean: 2.5 * sin(yaw * PI / 180), head: yaw % 180 ? -yaw * .12 : 0, nod: abs(c) * 2, hr: o.hr || [-(sw + 3), y - C.arm * 1.75 + abs(arm) * .15, -arm], hl: o.pl === 'case' ? [sw + 4.5, y - 52 + c * .8, arm * .28] : o.hl || [sw + 3, y - C.arm * 1.75 + abs(arm) * .15, arm] }); }
     add(n, fr, 10, { loop: 1 });
   }
-  add('idle', breath.map(b => f({ breath: b })), 4, { loop: 1 });
-  add('blink', [...(id === 'visitor' || id === 'almost' ? [] : [f({ open: .4, breath: .2 })]), f({ open: 0, breath: .2 })], 12);
-  if ((id === 'visitor' || id === 'almost')) {
+  const you = id === 'visitor' || id === 'almost', sq = you ? { yaw: 0 } : {}; /* the visitor meets the camera squarely, coming and going */
+  add('idle', breath.map(b => f({ ...sq, breath: b })), 4, { loop: 1 });
+  add('blink', [...(you ? [] : [f({ open: .4, breath: .2 })]), f({ ...sq, open: 0, breath: .2 })], 12);
+  if (you) {
     add('idleSide', [0, .6, 1, .5].map(b => f({ yaw: 78, breath: b })), 4, { loop: 1 }); add('blinkSide', [f({ yaw: 78, open: 0, breath: .3 })], 10);
-    add('idleBack', [0, .6, 1, .5].map(b => f({ yaw: 158, breath: b })), 4, { loop: 1 });
-    walk('walkFront', 18, hold); walk('walk', 80, hold); walk('walkBack', 162, hold);
+    add('idleBack', [0, .6, 1, .5].map(b => f({ yaw: 180, breath: b })), 4, { loop: 1 });
+    walk('walkFront', 0, hold); walk('walk', 80, hold); walk('walkBack', 180, hold);
     add('turnFS', [f({ yaw: 42, head: 18 }), f({ yaw: 62, head: 10 })], 14); add('turnSB', [f({ yaw: 105, head: 18 }), f({ yaw: 132, head: 14 })], 14);
     add('reach', [f({ yaw: 40, hr: hr(6, 84, 14), kr: 'open' }), f({ yaw: 44, hr: hr(8, 100, 34), kr: 'point', lean: 4 })], 8, { hold: 1 });
     add('surprise', [f({ wide: 1, brow: 1, mouth: 'o', bob: 1 }), f({ wide: 1, brow: 1.8, mouth: 'O', bob: 3.5, hr: hr(-2, 112, 12), kr: 'open' })], 8, { hold: 1 });

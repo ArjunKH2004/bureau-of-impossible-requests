@@ -137,7 +137,7 @@ Any host for static files will also do, but then there are no other visitors.
 - **The engraving** is a renderer of its own (`js/engrave.js`). It shades with hatching instead of grey, inks the edges, and prints the result on paper.
 - **The people** are drawn by a small pen program (`js/pen/`). Staff are drawn ahead of time and stored in `assets/sprites/`. Your character is drawn in your browser by the same code.
 - **The live room** is one Cloudflare Durable Object (`server/worker.js`). It passes on where people stand and stores one note per person. It checks every field against short fixed lists, and drops anything else.
-- **It adapts to the device.** Phones load half-size drawings, and the picture gets a little coarser when a device cannot keep up.
+- **It adapts to the device.** Phones load smaller drawings. The picture gets a little softer when a device cannot keep up, and sharpens again when it can.
 
 [GAME.md](GAME.md) describes the whole game, room by room. It gives away the ending.
 
