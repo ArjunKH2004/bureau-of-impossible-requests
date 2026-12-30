@@ -1,7 +1,7 @@
 // The conductor. World state (S), persistent record (G.s), dialogue and applications are kept apart on purpose.
 import * as THREE from '../vendor/three.module.min.js';
 import { Press, U } from './engrave.js';
-import { makeRoom } from './rooms.js';
+import { makeRoom, ROOMS } from './rooms.js';
 import { divide, veil } from './cutaway.js';
 import { next, lesson, leaflet, about, credits, byline } from './guide.js';
 import { Others, SAY, WAVE, STAMP, ABOUT, THINK, title } from './others.js';
@@ -19,9 +19,13 @@ import { DOCS, CLUES, SETTLED, CASE1, PIECES, found } from './docs.js';
 import { REQUESTS, DEPTS, AFTER } from './requests.js';
 import * as Art from './art.js';
 const $ = s => document.querySelector(s), KEY = 'bureau-v1', cv = $('#stage');
-const press = new Press(cv), cam = new THREE.PerspectiveCamera(44, 1, .3, 120), clock = new THREE.Clock();
+const stop = (e, t) => { console.error(e); const l = $('#load'); l.classList.remove('off'); l.querySelector('.bar')?.remove(); l.querySelector('span').textContent = t; };
+let press; try { press = new Press(cv); } catch (e) { stop(e, 'This game is drawn in 3D, and this browser has 3D graphics (WebGL 2) turned off. Turn on hardware acceleration in its settings, or try another browser.'); throw e; }
+const cam = new THREE.PerspectiveCamera(44, 1, .3, 120), clock = new THREE.Clock();
 const fresh = () => ({ v: 1, name: '', queue: '', apps: [], docs: {}, clues: {}, flags: {}, look: { ...Look.DEFAULT }, drafts: {}, got: 0, room: 'street', pos: null, calls: 0, lost: {}, stamps: {}, pets: 0, tries: {}, heard: 0, taught: 0, tut: 0, rev: 16 });
 // a visit begun before the clerks stopped giving answers away keeps what it had found
+/* a damaged save keeps what is still legible; anything of the wrong kind goes back to its starting value */
+const mend = old => { const s = { ...fresh(), rev: 0, ...old }, f = fresh(); for (const k in f) if (f[k] !== null && (s[k] === null || typeof s[k] !== typeof f[k] || Array.isArray(s[k]) !== Array.isArray(f[k]))) s[k] = f[k]; if (!Object.hasOwn(ROOMS, s.room)) s.room = s.name ? 'reception' : 'street'; return s; };
 const amend = s => { if (s.rev >= 16) return s; if (s.docs.photo || s.docs.pass) s.docs.slip = 1; if (s.flags.done1 || s.flags.ended) for (const [k] of PIECES) s.docs[k] = 1; s.tries ||= {}; s.taught = s.queue ? 1 : 0; s.rev = 16; return s; };
 let S = null, me = null, wipe = 1, wipeTo = 1, started = false, near = null, path = null, goal = null, mouse = null, keys = {}, pad = { x: 0, y: 0 }, vel = { x: 0, z: 0 }, pos = { x: 0, z: 0 }, dirn = 'b', camP = new THREE.Vector3(), camL = new THREE.Vector3(), snap = true, sat = null, low = 0, focus = null, stage = null, T = 0, busy = false, titleCam = true, film = null, tilt = false, want = '', held = 0;
 const v = new THREE.Vector3(), today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -260,7 +264,7 @@ let early = 0;
 (async () => {
   const bar = $('#load .bar i'), im = new Image(); const prog = p => bar.style.width = p + '%';
   await Promise.all(['20px "IM Fell Double Pica SC"', '700 20px "Cormorant Garamond"', '500 20px "Cormorant Garamond"', 'italic 500 20px "Cormorant Garamond"', '600 20px "IBM Plex Mono"', '20px "La Belle Aurore"', '400 20px "Libre Baskerville"'].map(f => document.fonts.load(f).catch(() => { }))); prog(25); im.src = seal(); im.alt = ''; $('#load').prepend(im);
-  let old = null; try { old = JSON.parse(localStorage.getItem(KEY)); } catch { } if (old?.v === 1) G.s = amend({ ...fresh(), rev: 0, ...old }); recall(old); suit();
+  let old = null; try { old = JSON.parse(localStorage.getItem(KEY)); } catch { } if (old?.v === 1) G.s = amend(mend(old)); recall(old); suit();
   await sheetMeta(); prog(40); G.s.look = Look.clean(G.s.look); if (!Look.isDefault(G.s.look)) setSheet('visitor', Look.texture(await Look.engrave(G.s.look, p => prog(40 + p * 40)))); else setSheet('visitor', await new THREE.TextureLoader().loadAsync('assets/sprites/first/visitor.webp').then(t => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; early = 1; return t; }).catch(() => null)); /* a small drawing, so that the doors open sooner; the proper one replaces it below */ await loadSheet('visitor'); prog(80); const resume = old?.name || old?.room && old.room !== 'street'; const fl = G.s.flags, rm = fl.ended && !fl.certed ? (fl.welcome ? 'reception' : 'street') : fl.certed && !fl.over && G.s.room !== 'plot' ? 'reception' : G.s.room; await enter('street'); G.s.room = rm; if (old) G.save(); pos.x = -1.9; prog(100); wipe = 1; wipeTo = 0; frame(0); $('#load').classList.add('off'); setTimeout(() => $('#load').remove(), 900);
   const go = $('#title .go'), b = (t, c, f) => { const x = document.createElement('button'); x.className = 'btn ' + c; x.textContent = t; x.onclick = f; go.append(x); return x; };
   const begin = async r => { Sound.start(); if (r && G.s.flags.ended && !G.s.flags.certed) G.reel(); $('#title').classList.add('gone'); $('#tabs').classList.add('on'); $('#ctl').classList.add('on'); if (r && r !== 'street') { await G.wait(300); titleCam = false; if (r === 'reception' && G.s.flags.ended && !G.s.flags.certed) { started = true; await G.film(); } else await G.go(r, null); } else { titleCam = false; S.t0 = T; UI.plate(S.plate); } G.s.guided = 1; started = true; folk.census(folk.room?.peers() || []); cv.focus?.(); };
@@ -268,4 +272,4 @@ let early = 0;
   $('#by').innerHTML = byline(); $('#made').onclick = () => G.credits();
   $('#title').classList.remove('gone'); window.ready = 1; if (early) fetch(sheetURL('visitor')).then(r => r.blob()).then(async () => { while (busy || UI.open) await G.wait(250); if (Look.isDefault(G.s.look)) await G.wear(G.s.look); }).catch(() => { });
   ['thrane', 'quist', 'caul', 'courier', 'hob', 'tace', 'marrow', 'pip', 'moll', 'ottery', 'cat', 'almost'].reduce((p, id) => p.then(() => navigator.connection?.saveData || fetch(sheetURL(id))).then(r => r.blob?.()).catch(() => { }), G.wait(800)); // the rest of the staff arrive while you read
-})().catch(e => { console.error(e); $('#load span').textContent = 'The plates could not be printed: this browser needs WebGL 2.'; });
+})().catch(e => stop(e, 'Something did not arrive. Please check your connection and refresh the page.'));
