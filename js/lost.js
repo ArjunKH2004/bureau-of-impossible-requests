@@ -2,7 +2,6 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { spriteMat } from './engrave.js';
 import { thing, thingURL } from './pen/things.js';
-import { Sound } from './audio.js';
 // where: said on the shelf while a thing is still missing. at: x, height above the floor, z. slot order is the order here
 export const LOST = {
   compass: { t: 'A sense of direction', room: 'street', where: 'outside, in the rain', at: [3.5, 0, 2.7], s: .62, tag: 'Points firmly at whoever is holding it. Handed in by a gentleman who had gone the other way.' },
@@ -33,13 +32,3 @@ export function stampURL(q) {
   if (made.has(q)) return made.get(q); const c = document.createElement('canvas'); c.width = c.height = 168; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(thing(MARKS[q % 8]), 36, 24, 96, 96); g.strokeStyle = '#000'; g.lineWidth = 4; g.beginPath(); g.arc(84, 84, 78, 0, 7); g.stroke(); g.lineWidth = 1.5; g.beginPath(); g.arc(84, 84, 71, 0, 7); g.stroke(); g.fillStyle = '#000'; g.font = '600 24px "IBM Plex Mono"'; g.textAlign = 'center'; g.fillText(q, 84, 142);
   const d = g.getImageData(0, 0, 168, 168), p = d.data, k = INKS[(q >> 3) % 4]; for (let i = 0; i < p.length; i += 4) { const l = (p[i] * .35 + p[i + 1] * .5 + p[i + 2] * .15) / 255; p[i + 3] = Math.min(255, p[i + 3] * Math.max(0, 1.02 - l) * 1.25); p[i] = k[0]; p[i + 1] = k[1]; p[i + 2] = k[2]; } g.putImageData(d, 0, 0); const u = c.toDataURL(); made.set(q, u); return u;
 }
-// ---- the cat, sitting on what you are trying to read
-const POSE = { idle: [0, 6, 330], pet: [26, 4, 250], sleep: [18, 4, 620], walk: [7, 8, 90] };
-export function sitOn(n) { // n: the form. Returns a function saying whether it is still there
-  const K = 1.45, e = document.createElement('button'); e.type = 'button'; e.className = 'oncat'; e.setAttribute('aria-label', 'Blotter, the office cat, is sitting on your form. Move the cat.'); n.append(e); let a = 'idle', f = 0, x = 0, moved = 0, there = true;
-  const draw = () => { if (!e.isConnected) return; const [s, c, ms] = POSE[a], i = s + f++ % c; e.style.backgroundPosition = `${-(i % 8 * 320 + 82) * K}px ${-((i / 8 | 0) * 480 + 352) * K}px`; if (a === 'walk') { x += 13; e.style.transform = `translateX(${x}px)`; if (x > 760) return e.remove(); } setTimeout(draw, ms); }; e.style.backgroundSize = `${2560 * K}px ${1920 * K}px`; draw();
-  e.onclick = () => { if (a === 'walk') return; if (!moved++) { a = 'pet'; f = 0; Sound.purr(); e.title = 'Blotter moves one inch.'; x = 34; e.style.transform = `translateX(${x}px)`; setTimeout(() => { if (a === 'pet') a = 'idle'; }, 2200); } else { a = 'walk'; f = 0; there = false; Sound.prrp(); } };
-  return () => there;
-}
-const P = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cy="9" rx="10" ry="8"/><ellipse cx="-12" cy="-3" rx="4" ry="5.4"/><ellipse cx="-4.4" cy="-8.4" rx="4" ry="5.6"/><ellipse cx="4.4" cy="-8.4" rx="4" ry="5.6"/><ellipse cx="12" cy="-3" rx="4" ry="5.4"/></g>`;
-export const paws = `<svg class="paws" viewBox="0 0 250 130" aria-label="Paw prints">${P(24, 104, 62)}${P(72, 66, 74)}${P(128, 78, 70)}${P(178, 36, 66)}${P(228, 46, 74)}</svg>`;

@@ -12,17 +12,17 @@
 
 </div>
 
-You sign the register at a strange office, and find that you signed it once before, in 1871.
+You sign the register at a strange office, and find that your name is already in it. It is the first one.
 
 The Bureau takes applications for things nobody can grant: an afternoon back, an apology from yourself, permission to have been on time yesterday. You fill in the form. You wait. Somebody reads it, and a decision comes back.
 
-Three departments each hold one piece of your own answer:
+Three departments each hold one piece of your own answer. None of them will tell you. You work it out from clocks, letters, photographs and small print, and then you prove it:
 
 | Department | What it knows | Who to ask |
 | --- | --- | --- |
-| **Temporal Affairs** | When | Mr Tace, a tired clerk |
-| **Emotional Affairs** | Why | Miss Marrow |
-| **Alternate Outcomes** | What if | Mr Larkwood, and also Mr Larkwood |
+| **Temporal Affairs** | When: set the almanac to the right moment | Mr Tace, a tired clerk |
+| **Emotional Affairs** | Why: find the letter that was meant for you | Miss Marrow |
+| **Alternate Outcomes** | What if: put two dropped files back together | Mr Larkwood, and also Mr Larkwood |
 
 ![The main hall, with its red carpet, its great clock and the reception desk](docs/reception.jpg)
 
@@ -48,11 +48,11 @@ Only the story and one request are needed to finish. The rest is there if you li
 | | |
 | --- | --- |
 | ![The Department of Temporal Affairs](docs/temporal.jpg) | ![The canteen and its lost property shelf](docs/canteen.jpg) |
-| ![A form, with the office cat sitting on it](docs/form.jpg) | <p align="center"><img src="docs/phone.jpg" width="230" alt="The game on a phone, with a round pad to walk and a round button to use things"></p> |
+| ![A request form](docs/form.jpg) | <p align="center"><img src="docs/phone.jpg" width="230" alt="The game on a phone, with a round pad to walk and a round button to use things"></p> |
 
 ## How to play
 
-Follow the slip marked **Next**. It says what to do, and a red marker shows you where.
+A short tutorial teaches you to walk, talk, use things and keep your papers. After that nobody tells you what to do. If you are stuck, ask Mrs Thrane at the front desk, or look at the question in your folio.
 
 | | Computer | Phone |
 | --- | --- | --- |
@@ -63,7 +63,8 @@ Follow the slip marked **Next**. It says what to do, and a red marker shows you 
 | Turn a page | `←` `→`, or Next | Swipe, or Next |
 | Wave | `V` | Greet somebody, then choose it |
 | Help | `H` | Help |
-| Sound on or off | `M` | The sound button |
+| Settings: volumes, text, movement, picture | `O` | Settings |
+| Sound on or off | `M` | In Settings |
 
 Your progress is saved in your browser.
 
@@ -151,6 +152,8 @@ Any host for static files will also do, but then there are no other visitors.
 | `js/build.js`, `rooms.js`, `reception.js`, `art.js` | The building and everything printed in it |
 | `js/cutscene.js` | The cutscene near the end |
 | `js/story.js`, `requests.js`, `docs.js` | Dialogue, applications and decisions, documents |
+| `js/strike.js` | The hand stamp and its one blow |
+| `js/settings.js` | Volumes, text, movement, picture, other visitors |
 | `js/lost.js`, `certificate.js` | Lost property and stamps, the certificate |
 | `js/look.js`, `js/pen/` | Your appearance, and the pen that draws every character |
 | `js/guide.js`, `ui.js`, `pages.js` | The Next slip and marker, dialogue, paper, and pages that turn instead of scrolling |

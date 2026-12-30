@@ -50,7 +50,7 @@ export function play(h, R) {
   const wall = new THREE.Group(); wall.position.set(0, 0, 18.94); wall.rotation.y = PI; S.scene.add(wall);
   wall.add(part(k => { k.doorcase(0, 0, .02, 2.7, 3.7); for (const s of [-1, 1]) { k.pane(s * 4.6, 5.1, .03, 1.5, 3.2, 'z+', { c: C.paper, p: 10 }); k.box(s * 4.6, 3.4, .06, 1.9, .16, .3, { c: C.pale }); for (const q of [-1, 1]) k.box(s * 4.6 + q * .85, 3.5, .06, .2, 3.3, .2, { c: C.pale }); k.box(s * 4.6, 6.75, .06, 2.1, .3, .3, { c: C.pale, p: 9 }); } k.cornice(-13, 13, 8.2, .1, {}); }));
   const w = document.createElement('canvas'); w.width = w.height = 8; const wg = w.getContext('2d'); wg.fillStyle = '#fbf3dc'; wg.fillRect(0, 0, 8, 8); const day = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 3.7), plateMat(new THREE.CanvasTexture(w), { ink: 0, glow: 1 })); day.position.set(0, 1.85, .05); wall.add(day);
-  const leaves = [-1, 1].map(s => { const g = new THREE.Group(); g.position.set(s * 1.35, 0, .12); g.add(part(k => k.leaf(-s * .675, 0, 0, 1.35, 3.7, { c: C.green }))); wall.add(g); return g; });
+  const leaves = [-1, 1].map(s => { const g = new THREE.Group(); g.position.set(s * 1.35, 0, .12); g.add(part(k => k.leaf(-s * .675, 0, 0, 1.35, 3.7, { c: C.green, hand: -s }))); wall.add(g); return g; });
   press.shadows(S.scene, new THREE.Vector3(...S.ctr), S.R, new THREE.Vector3(...S.dir));
 
   const face = (f, x, z, name, t, { flip = 0, fade = 1, fps } = {}) => { // turn the paper figure to the lens

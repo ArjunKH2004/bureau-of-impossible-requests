@@ -20,6 +20,7 @@
 <link rel="modulepreload" href="js/cutaway.js">
 <link rel="modulepreload" href="js/guide.js">
 <link rel="modulepreload" href="js/docs.js">
+<link rel="modulepreload" href="js/cases.js">
 <link rel="modulepreload" href="js/look.js">
 <link rel="modulepreload" href="js/pen/rig.js">
 <link rel="modulepreload" href="js/pen/figure.js">
@@ -27,6 +28,8 @@
 <link rel="modulepreload" href="js/ui.js">
 <link rel="modulepreload" href="js/audio.js">
 <link rel="modulepreload" href="js/pages.js">
+<link rel="modulepreload" href="js/strike.js">
+<link rel="modulepreload" href="js/settings.js">
 <link rel="modulepreload" href="js/others.js">
 <link rel="modulepreload" href="js/cloud.js">
 <link rel="modulepreload" href="js/lost.js">
@@ -42,13 +45,13 @@
 <canvas id="stage" aria-label="Bureau of Impossible Requests, an explorable engraved building"></canvas>
 <div id="plate" aria-live="polite"></div>
 <div id="tag"><button class="paper" tabindex="-1"></button></div>
-<div id="step" class="paper" aria-live="polite"><b>Next</b><span></span></div>
+<div id="step" class="paper" aria-live="polite"><b></b><span></span><button id="skip">Skip the tutorial</button></div>
 <svg id="point" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 50 L4 27 H13 V3 H27 V27 H36 Z"/><path class="h" d="M22 7 V44 M25 7 V38 M28 31 L25 38"/></svg>
 <div id="notes" aria-live="polite"></div>
 <div id="folk" role="status"></div>
-<div id="tabs"><button class="paper" id="bhelp">Help<kbd>H</kbd></button><button class="paper" id="bsound">Sound<kbd>M</kbd></button><button class="paper" id="bfolio">Folio<kbd>Tab</kbd></button></div>
+<div id="tabs"><button class="paper" id="bhelp">Help<kbd>H</kbd></button><button class="paper" id="bset">Settings<kbd>O</kbd></button><button class="paper" id="bfolio">Folio<kbd>Tab</kbd></button></div>
 <div id="ctl"><div id="pad" role="img" aria-label="Walking pad: drag to walk"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58"/><circle cx="60" cy="60" r="53"/><circle class="in" cx="60" cy="60" r="27"/><path d="M60 13 L68 26 H52 Z M60 107 L68 94 H52 Z M13 60 L26 52 V68 Z M107 60 L94 52 V68 Z"/></svg><i></i></div><button id="use" disabled>Use</button></div>
-<section id="title" class="paper gone"><h1>Bureau of Impossible Requests</h1><p>A short mystery game. A strange government office already knows your name. Find out why.</p><div class="go"></div><div class="keys"><span class="mouse">Walk with WASD, the arrow keys, or a click on the floor. Press E, or click, to use things.</span><span class="tap">Walk with the round pad, or tap the floor. Tap a thing to use it.</span></div><div id="by"></div></section>
+<section id="title" class="paper gone"><h1>Bureau of Impossible Requests</h1><p>A short mystery game. A strange government office already knows your name. Find out why.</p><div class="go"></div><div id="by"></div></section>
 <div id="cap" class="paper" role="dialog" aria-live="polite"></div>
 <div id="desk"></div>
 <div id="dark" role="status" aria-live="polite"></div>

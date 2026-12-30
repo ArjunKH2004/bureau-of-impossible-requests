@@ -33,7 +33,7 @@ export function stampCanvas(words, office) {
   let r = 7; for (const x of words) r = r * 31 + x.charCodeAt(0) >>> 0; const n = () => (r = Math.imul(r, 1664525) + 1013904223 >>> 0) / 2 ** 32; g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 1500; i++) { g.globalAlpha = .35 + n() * .6; g.beginPath(); g.arc(n() * W, n() * H, .8 + n() ** 5 * 7, 0, TAU); g.fill(); } return c;
 }
 const PRINTS = {};
-export const stamp = (words, office) => `<div class="stamp" role="img" aria-label="Stamped: ${words.toLowerCase()}. ${office.replace('&', '&amp;')}"><img alt="" src="${PRINTS[words + office] ||= stampCanvas(words, office).toDataURL()}"></div>`;
+export const stamp = (words, office, cls = '') => `<div class="stamp ${cls}" role="img" aria-label="Stamped: ${words.toLowerCase()}. ${office.replace('&', '&amp;')}"><img alt="" src="${PRINTS[words + office] ||= stampCanvas(words, office).toDataURL()}"></div>`;
 export const sealURL = (ink = INK, r = 256) => { const c = document.createElement('canvas'); c.width = c.height = r * 2; seal(c.getContext('2d'), r, r, r, ink); return c.toDataURL(); };
 
 const ROM = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];

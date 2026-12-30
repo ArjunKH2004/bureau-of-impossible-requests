@@ -26,7 +26,7 @@ The comedy comes from the paperwork. The feeling comes from what people write on
 
 ## The premise
 
-You come in out of the rain and sign the register at the front desk. Your name is already in it, on the first line, dated 14 October 1871. It is in your handwriting. You have never been here before.
+You come in out of the rain and sign the register at the front desk. Your name is already in it, on the first line, dated 14 October. Something with paws has walked through the year. It is in your handwriting. You have never been here before.
 
 The receptionist is not permitted to explain. She is permitted to give directions.
 
@@ -35,12 +35,14 @@ The receptionist is not permitted to explain. She is permitted to give direction
 ## How a visit goes
 
 1. **Sign in** with Mrs Thrane, and take a number.
-2. **Visit three departments.** Each holds one piece of the answer: *when*, *why* and *what if*.
+2. **Visit three departments.** Each holds a puzzle: *when*, *why* and *what if*. The staff will not give you the answer.
 3. **Make one impossible request.** Fill in the form, stamp it, and collect the decision when the bell rings.
-4. **Bring all three answers to Dr Caul**, the tall figure on the landing.
+4. **Prove it to Dr Caul**, the tall figure on the landing. She asks four questions. Three want a paper as evidence, and the last wants a person.
 5. **Enter Restricted Records**, and find out what is to be done about it.
 
-A slip marked **Next** always says what to do and why, and a red marker points the way. Both can be turned off.
+The first few minutes are a **tutorial**: six small lessons, each learned by doing it, with a red marker to follow. It can be skipped. After that there are no markers and no instructions. The staff give directions if they are asked, and the folio keeps the questions still open.
+
+A wrong answer costs nothing. The reply says how close it was, and after a few tries it says where to look.
 
 ## The places
 
@@ -48,9 +50,9 @@ A slip marked **Next** always says what to do and why, and a red marker points t
 | --- | --- | --- |
 | **The street** | Where everyone arrives | Rain, steps, green doors, and a plinth that reads "in reply" |
 | **Reception** | There is always someone at the desk | The register, the queue numbers, the noticeboard, a clock that disagrees with the others |
-| **Temporal Affairs** | "I want that time back" | Clocks, a calendar, and the staff photograph of 1871. Answers **when** |
-| **Emotional Affairs** | "I can't let go of this" | Letters nobody sent, a drawer of unclaimed affection, a pair of scales. Answers **why** |
-| **Alternate Outcomes** | "What if I had chosen differently?" | Two of the same clerk, doors that lead nowhere, matching files. Answers **what if** |
+| **Temporal Affairs** | "I want that time back" | Clocks, a calendar, an almanac with three rings, and the staff photograph. Holds **when** |
+| **Emotional Affairs** | "I can't let go of this" | Letters nobody sent, a drawer of unclaimed affection, a pair of scales. Holds **why** |
+| **Alternate Outcomes** | "What if I had chosen differently?" | Two of the same clerk, doors that lead nowhere, two dropped files. Holds **what if** |
 | **Canteen & Lost Property** | Somewhere to stop | Tea, benches, and a shelf waiting to be filled |
 | **Restricted Records** | What has been put away | The files, including one about you |
 | **Department 4, Prior Arrivals** | Listed in the directory, and nowhere to be found | You will have to look for yourself |
@@ -67,7 +69,7 @@ A slip marked **Next** always says what to do and why, and a red marker points t
 - **Mrs Winnie Ottery**, Canteen & Lost Property. Makes the tea.
 - **Mr Abel Quist**, waiting. He is next.
 - **The courier**, who has a lot of post for a room nobody can find.
-- **Blotter**, the office cat. Sits on forms. Can be stroked, and you crouch down to do it.
+- **Blotter**, the office cat. Can be stroked, and you crouch down to do it.
 
 ## The requests
 
@@ -115,7 +117,8 @@ The building has its own quiet sounds, such as rain, pipes, doors and distant fo
 | Turn a page | `←` `→`, or Next | Swipe, or Next |
 | Wave | `V` | Greet somebody, then choose it |
 | Help | `H` | Help button |
-| Sound | `M` | Sound button |
+| Settings | `O` | Settings button |
+| Sound on or off | `M` | In Settings |
 
 Progress is saved in the browser.
 
@@ -144,15 +147,16 @@ He could not forget it. So he built the place: the Bureau of Impossible Requests
 
 **The stranger was you.**
 
-### The three answers
+### The puzzles and their answers
 
-- **When?** The photograph in Temporal Affairs gives the day, and the stranger in the rain.
-- **Why?** The letter on the scales in Emotional Affairs is Vell's apology, never posted because he did not know your name.
-- **What if?** The two files in Alternate Outcomes show the day as it went, and as it might have gone. In both, the stranger is dressed exactly like you.
+- **When?** Set the almanac to 14 October (the register), 1871 (the plinth outside, or the staff photograph), ten past four (the stopped clock).
+- **Why?** Of three unaddressed letters, yours is the one signed A. V.: it is dated the fourteenth, you asked something, and he never learned your name. The others are to somebody who said nothing, and to somebody whose name was known.
+- **What if?** The two files in Alternate Outcomes are six loose pages. Three belong to the afternoon with the bad answer, which built the Bureau. Three belong to the kind one, which did not.
+- **Who is A. V., and where is he now?** Mr Quist, by the benches. He holds ticket 0001, the register has him back every day since the first week, he gives the courier the same letter daily, Mr Hob's engine prints ticket one only for people in the building, and every decision you receive says application 000001 (A. Vell) is still waiting.
 
 ### The ending
 
-Dr Caul lends you a pass to Restricted Records. Application 000001 is on the lectern, with a space at the foot of the page the width of your signature. You sign it.
+When you have proved it, Dr Caul lends you a pass to Restricted Records. Application 000001 is on the lectern, with a space at the foot of the page the width of your signature. You sign it.
 
 Department 4 appears on the landing. It was built to receive one person, and vanished in 1874 until it was needed. Mr Quist is inside. He is Ambrose Vell, who had been queuing under another name so as not to push in. He has had a hundred and fifty years to think of a better answer, but he can't give it to somebody who hasn't asked.
 

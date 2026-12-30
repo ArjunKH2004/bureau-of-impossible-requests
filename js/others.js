@@ -1,6 +1,7 @@
 // OTHER VISITORS. Whoever has the page open walks the same rooms (claude.ai "room"), and anyone may leave one pinned
 // note behind (claude.ai "db"). Hosted elsewhere, cloud.js offers the same from server/. Nobody types to anybody: people are known by queue number, and every word is chosen
 // from the lists below, so only small whole numbers travel. Without the service the building is simply quiet.
+import { P } from './settings.js';
 import * as THREE from '../vendor/three.module.min.js';
 import { use as cloud } from './cloud.js';
 import * as Look from './look.js';
@@ -33,7 +34,7 @@ export class Others {
     db.collection('notes').onSnapshot(s => { this.notes = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(n => int(n.a, ABOUT.length) && int(n.b, THINK.length)).sort((a, b) => (+b.t || 0) - (+a.t || 0)); }, () => { });
   }
   get state() { return !this.shown || this.none ? '' : !this.room || this.room.up === false ? 'Looking for other visitors…' : 'No other visitors just now'; }
-  get shown() { return this.h.save().folk !== false; }
+  get shown() { return P.meet; }
   census(peers) { // who is in the building, told apart by document so that a second tab is a second visitor
     const seen = new Set(), was = this.count; for (const p of peers) { if (p.sameTab || p.kind !== 'viewer' || !p.presence || p.presence.on !== 1) continue; seen.add(p.peer); let o = this.live.get(p.peer); if (!o) this.live.set(p.peer, o = { id: p.peer, say: null }); o.p = p.presence; }
     for (const [k, o] of this.live) if (!seen.has(k)) { this.remove(o); this.live.delete(k); } this.count = this.live.size; if (this.shown && this.count > was && was === 0) this.h.note('You are not the only visitor today.'); this.h.tally(this.shown ? this.count : 0);

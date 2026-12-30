@@ -4,7 +4,7 @@ import { seal, border, stampCanvas, F, INK } from './art.js';
 const W = 1080, H = 1350;
 const fit = (g, s, max, size, font) => { do g.font = font(size); while (g.measureText(s).width > max && (size -= 2) > 18); };
 const lines = (g, s, w) => { const L = ['']; for (const x of s.split(' ')) { const t = L.at(-1) ? L.at(-1) + ' ' + x : x; if (g.measureText(t).width > w && L.at(-1)) L.push(x); else L[L.length - 1] = t; } return L; };
-export function certificate({ name, look, title, decision, office, hand, reference, date, site, paw }) {
+export function certificate({ name, look, title, decision, office, hand, reference, date, site }) {
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.fillStyle = '#e9e0cc'; g.fillRect(0, 0, W, H); g.globalAlpha = .05; g.fillStyle = '#5a4028'; for (let y = 0; y < H; y += 5) g.fillRect(0, y, W, 1.4); g.globalAlpha = 1; g.strokeStyle = INK; border(g, 34, 34, W - 68, H - 68, 2);
   g.textAlign = 'center'; g.textBaseline = 'alphabetic'; seal(g, W / 2, 158, 82, INK); g.fillStyle = INK; g.font = `62px ${F.fell}`; g.fillText('Bureau of Impossible Requests', W / 2, 310); g.font = `600 21px ${F.mono}`; g.fillText('THIS CERTIFIES THAT AN APPLICATION WAS TRULY MADE', W / 2, 352); g.fillRect(110, 378, W - 220, 4); g.fillRect(110, 386, W - 220, 1.5);
   // the visitor, in a frame of their own
@@ -14,6 +14,5 @@ export function certificate({ name, look, title, decision, office, hand, referen
   g.font = `italic 500 32px ${F.corm}`; g.fillText('asked this office for:', x, y); y += 58; g.font = `700 45px ${F.corm}`; for (const l of lines(g, title, m)) { g.fillText(l, x, y); y += 49; } y += 28; g.fillStyle = '#46302a'; g.font = `38px ${F.hand}`; for (const l of lines(g, hand, m)) { g.fillText(l, x, y); y += 42; }
   // the decision, stamped across the foot of the page
   g.save(); g.translate(W / 2, 1102); g.rotate(-.045); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .9; g.drawImage(stampCanvas(decision, office), -278, -100, 556, 200); g.restore();
-  if (paw) { g.fillStyle = '#2a1f1bb0'; for (const [a, b, r] of [[780, 1010, 1.1], [850, 975, 1.25], [925, 1000, 1.15]]) { g.save(); g.translate(a, b); g.rotate(r); g.scale(1.5, 1.5); for (const [cx, cy, rx, ry] of [[0, 9, 10, 8], [-12, -3, 4, 5.4], [-4.4, -8.4, 4, 5.6], [4.4, -8.4, 4, 5.6], [12, -3, 4, 5.4]]) { g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.fill(); } g.restore(); } }
   g.textAlign = 'center'; g.fillStyle = '#4a3a30'; g.font = `600 20px ${F.mono}`; g.fillText(`${reference}   ·   ${date}`, W / 2, 1232); g.font = `italic 500 29px ${F.corm}`; g.fillText('Ask for something impossible at ' + site, W / 2, 1274); return c;
 }
