@@ -126,7 +126,7 @@ export function curl(I, c, r, col) { const R = r * UNIT * .62, o = []; for (let 
 export function animations(id, C) {
   const A = {}, add = (n, frames, fps, o = {}) => A[n] = { frames, fps, ...o };
   const y = C.shY, sw = C.shW, chest = y - 14, hr = (a, h, b) => [-sw + a, h, b], hl = (a, h, b) => [sw + a, h, b];
-  const hold = C.always ? { hl: hl(3, y * .56, 17), kl: 'hold', pl: C.always } : (id === 'visitor' || id === 'almost') ? { hl: [sw + 5, y - 52, 2], kl: 'hold', pl: 'case' } : {};
+  const hold = C.always ? { hl: hl(id === 'moll' ? 10 : 3, y * .56, 17), kl: 'hold', pl: C.always } : (id === 'visitor' || id === 'almost') ? { hl: [sw + 5, y - 52, 2], kl: 'hold', pl: 'case' } : {};
   if (C.carry) Object.assign(hold, { hl: hl(5, y * .52, 14), kl: 'hold', pl: C.carry });
   const base = { ...hold, ...(id === 'thrane' ? { hr: hr(9, 88, 13), hl: hl(-9, 87, 14), kr: 'hold', kl: 'rest' } : id === 'caul' ? { hr: hr(6, 82, -11) } : id === 'marrow' ? { hr: hr(10, 74, 20), hl: hl(-10, 74, 20) } : {}) };
   const f = o => ({ ...base, ...o });

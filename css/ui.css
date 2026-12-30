@@ -172,3 +172,18 @@ body.big #cap .txt{font-size:clamp(24px,2.6vw,30px)}body.big #cap li button{font
 @media(max-width:559px){.after .reply{min-height:46px;margin-top:4px!important;font-size:23px;line-height:1}.after .now figcaption{min-height:5.4em;line-height:1.28}.after.paged .turned{gap:8px}.after .say{gap:7px}.doc.after .act{margin-top:4px}}
 @media(max-width:559px) and (max-height:740px){.after header img{display:none}.after .now>div{aspect-ratio:1200/440}.after .now>div img{height:100%;object-fit:cover}.doc.after.later{padding-top:44px}.after .say .ch span{min-height:38px}}
 @media(max-width:559px) and (max-height:599px){.after .then{display:none}}
+/* the pointers, drawn by tools/cursors.mjs; each says what a click would do. Later lines win */
+@media(any-pointer:fine){
+:where(*){cursor:url(../assets/cursor/pen.png) 3 3,auto!important;cursor:image-set(url(../assets/cursor/pen.png) 1x,url(../assets/cursor/pen@2x.png) 2x) 3 3,auto!important}
+:where(a,a *,button,button *,label,label *,summary,summary *,[type=radio],[type=checkbox],#cap,#cap *,#dark,#dark *,#desk){cursor:url(../assets/cursor/hand.png) 14 4,pointer!important;cursor:image-set(url(../assets/cursor/hand.png) 1x,url(../assets/cursor/hand@2x.png) 2x) 14 4,pointer!important}
+:where(a:active,a:active *,button:active,button:active *,label:active,label:active *){cursor:url(../assets/cursor/press.png) 14 7,pointer!important;cursor:image-set(url(../assets/cursor/press.png) 1x,url(../assets/cursor/press@2x.png) 2x) 14 7,pointer!important}
+:where(button:disabled,button:disabled *,#cap:has(button),#cap:has(button) :not(button)){cursor:url(../assets/cursor/pen.png) 3 3,auto!important;cursor:image-set(url(../assets/cursor/pen.png) 1x,url(../assets/cursor/pen@2x.png) 2x) 3 3,auto!important}
+:where(input:not([type]),[type=text],textarea){cursor:url(../assets/cursor/text.png) 20 20,text!important;cursor:image-set(url(../assets/cursor/text.png) 1x,url(../assets/cursor/text@2x.png) 2x) 20 20,text!important}
+:where([type=range]){cursor:url(../assets/cursor/slide.png) 20 20,ew-resize!important;cursor:image-set(url(../assets/cursor/slide.png) 1x,url(../assets/cursor/slide@2x.png) 2x) 20 20,ew-resize!important}
+:where(#stage[data-on=hand]){cursor:url(../assets/cursor/hand.png) 14 4,pointer!important;cursor:image-set(url(../assets/cursor/hand.png) 1x,url(../assets/cursor/hand@2x.png) 2x) 14 4,pointer!important}
+:where(#stage[data-on=look]){cursor:url(../assets/cursor/look.png) 16 16,pointer!important;cursor:image-set(url(../assets/cursor/look.png) 1x,url(../assets/cursor/look@2x.png) 2x) 16 16,pointer!important}
+:where(#stage[data-on=talk]){cursor:url(../assets/cursor/talk.png) 6 36,pointer!important;cursor:image-set(url(../assets/cursor/talk.png) 1x,url(../assets/cursor/talk@2x.png) 2x) 6 36,pointer!important}
+:where(#stage[data-on=door]){cursor:url(../assets/cursor/door.png) 20 20,pointer!important;cursor:image-set(url(../assets/cursor/door.png) 1x,url(../assets/cursor/door@2x.png) 2x) 20 20,pointer!important}
+:where(#stage[data-on=walk]){cursor:url(../assets/cursor/walk.png) 20 20,pointer!important;cursor:image-set(url(../assets/cursor/walk.png) 1x,url(../assets/cursor/walk@2x.png) 2x) 20 20,pointer!important}
+:where(#stage[data-on=wait]){cursor:url(../assets/cursor/wait.png) 20 20,wait!important;cursor:image-set(url(../assets/cursor/wait.png) 1x,url(../assets/cursor/wait@2x.png) 2x) 20 20,wait!important}
+}

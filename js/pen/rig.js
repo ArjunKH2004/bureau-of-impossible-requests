@@ -115,12 +115,25 @@ export class Illustrator {
     const x = (l1 * l1 - l2 * l2 + L * L) / (2 * L), y = sqrt(max(0, l1 * l1 - x * x)), u = d.map(v => v / L), dt = u[0] * hint[0] + u[1] * hint[1] + u[2] * hint[2]; let q = hint.map((v, i) => v - u[i] * dt); const ql = hypot(...q) || 1; q = q.map(v => v / ql);
     return [[0, 1, 2].map(i => s[i] + u[i] * x + q[i] * y), h];
   }
-  hand(p, from, kind, skin, sc = 1) {
-    const g = this.g, a = Math.atan2(p[1] - from[1], p[0] - from[0]), u = UNIT * sc, fs = kind === 'point' ? [[0, 8.5], [.5, 4], [.85, 3.6]] : kind === 'open' ? [[-.85, 6.5], [-.38, 8], [0, 8.4], [.38, 7.6], [1.15, 5.4]] : kind === 'hold' ? [[-.5, 4.6], [-.1, 5], [.3, 4.6], [1.1, 4]] : [[-.25, 6.2], [.05, 6.8], [.35, 6], [.95, 4.2]];
-    const c = [p[0] + cos(a) * 2.2 * u, p[1] + sin(a) * 2.2 * u];
-    const draw = (w, col) => { g.strokeStyle = col; g.fillStyle = col; g.lineCap = 'round'; for (const [d, l] of fs) { g.lineWidth = 2.1 * u + w; const bend = kind === 'hold' || kind === 'rest' ? .5 : .1; g.beginPath(); g.moveTo(c[0], c[1]); g.quadraticCurveTo(c[0] + cos(a + d) * l * .6 * u, c[1] + sin(a + d) * l * .6 * u, c[0] + cos(a + d + bend) * l * u, c[1] + sin(a + d + bend) * l * u); g.stroke(); } g.beginPath(); g.ellipse(c[0], c[1], 3.6 * u + w / 2, 3 * u + w / 2, a, 0, 7); g.fill(); };
-    draw(2.6, INK); draw(0, skin);
-    for (const [d, l] of fs.slice(0, 3)) this.pen([[c[0] + cos(a + d + .16) * 2.8 * u, c[1] + sin(a + d + .16) * 2.8 * u], [c[0] + cos(a + d + .16) * l * .8 * u, c[1] + sin(a + d + .16) * l * .8 * u]], .8);
+  // a hand at the end of a sleeve. Local axes: x along the forearm, y towards the thumb. The outline is inked once round the whole hand; the fingers are then parted inside it
+  hand(p, from, kind, skin, sc = 1, side = 1) {
+    const g = this.g, a = Math.atan2(p[1] - from[1], p[0] - from[0]), u = UNIT * sc * 1.12, sy = sin(this.yaw), fx = abs(sy) > .25 ? Math.sign(sy) : -side * (Math.sign(cos(this.yaw)) || 1), m = -sin(a) * fx - cos(a) * .8 >= 0 ? 1 : -1;
+    const at = ([x, y]) => [p[0] + (x * cos(a) - y * m * sin(a)) * u, p[1] + (x * sin(a) + y * m * cos(a)) * u];
+    const [palm, fs, th] = { // palm outline; fingers from the little one to the first: [knuckle, joint, tip, width]; thumb
+      open: [[[-4, -2.3], [0, -2.5], [2.6, -3.5], [5.4, -3.2], [6, 0], [5.6, 2.8], [3, 3.2], [0, 2.6], [-4, 2.3]], [[[4.9, -2.7], [7.2, -4], [9.3, -5.1], 1.65], [[5.4, -1], [8.4, -1.7], [11.4, -2.3], 1.85], [[5.5, .8], [8.7, .9], [12, 1], 1.9], [[5.2, 2.3], [8.2, 3.1], [11, 3.9], 1.85]], [[1.2, 2], [3.6, 5], [6, 6.9], 2.1]],
+      point: [[[-4, -2.3], [0, -2.6], [2.8, -3.4], [6.4, -3], [7, -.6], [6.2, 2.6], [3, 3], [0, 2.6], [-4, 2.3]], [[[5, -2.3], [6.6, -2.3], [6.9, -1.9], 2], [[5.4, -.7], [7.2, -.7], [7.5, -.3], 2.1], [[5.2, 1], [7, 1], [7.3, 1.3], 2.1], [[4.8, 2.3], [8.6, 2.5], [12.4, 2.5], 1.95]], [[1.2, 2], [3.2, 4.9], [5.2, 6.8], 2]],
+      hold: [[[-4, -2.3], [0, -2.6], [2.4, -3.6], [6, -3.3], [7.2, 0], [6, 3.2], [2.4, 3.2], [0, 2.6], [-4, 2.3]], [[[4.6, -2.6], [6.7, -2.5], [7, -2.2], 1.95], [[5, -.9], [7.3, -.8], [7.6, -.5], 2.05], [[5, .8], [7.3, .9], [7.6, 1.1], 2.05], [[4.6, 2.5], [6.8, 2.6], [7.1, 2.7], 1.95]], [[1.2, 2.4], [3.8, 4.2], [6.4, 3.3], 2.05]],
+      rest: [[[-4, -2.2], [0, -2.4], [2.6, -3.2], [5.2, -2.9], [5.8, 0], [5.4, 2.6], [3, 2.9], [0, 2.4], [-4, 2.2]], [[[4.7, -2.2], [7.2, -2.2], [9, -1.5], 1.75], [[5.2, -.8], [8.2, -.8], [10.6, .1], 1.9], [[5.2, .8], [8.4, .9], [11, 1.8], 1.9], [[4.9, 2.1], [7.8, 2.4], [10, 3.2], 1.85]], [[1, 2], [3.8, 4.4], [7, 4.9], 2]],
+    }[kind] || [];
+    if (!palm) return this.hand(p, from, 'rest', skin, sc, side);
+    const run = ([k, q, t]) => { const [A, B, C] = [k, q, t].map(at); g.beginPath(); g.moveTo(...A); g.quadraticCurveTo(2 * B[0] - (A[0] + C[0]) / 2, 2 * B[1] - (A[1] + C[1]) / 2, ...C); }, body = () => { const c = this.curve(palm.map(at)); g.beginPath(); c.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); };
+    const limb = (f, w, col) => { g.strokeStyle = col; g.lineWidth = f[3] * u + w; run(f); g.stroke(); }, W = 2.7; g.save(); g.lineCap = g.lineJoin = 'round';
+    for (const f of [...fs, th]) limb(f, W, INK); body(); g.strokeStyle = INK; g.lineWidth = W; g.stroke(); g.fillStyle = skin; g.fill();
+    for (const f of fs) { limb(f, 1.5, INK); limb(f, 0, skin); } // each finger lies on the one before it
+    body(); g.fillStyle = skin; g.fill();
+    limb(th, W * .85, INK); limb(th, 0, skin); g.save(); body(); g.clip(); g.fillStyle = skin; g.beginPath(); g.arc(...at([th[0][0] + .2, th[0][1] - .5]), 1.75 * u, 0, 7); g.fill(); g.restore(); // the thumb grows out of the palm
+    if (kind === 'open' || kind === 'rest') for (const f of fs.slice(0, 3)) this.pen([at([f[0][0] - .6, f[0][1] + .85]), at([f[0][0] + 1, f[0][1] + .9])], .8, 1); else for (const f of fs) this.pen([at([f[0][0] - .5, f[0][1] - .5]), at([f[0][0] - .3, f[0][1] + .5])], .8, 1);
+    for (let i = 0; i < 3; i++) this.pen([at([.6 + i * 1.1, -2.5 - i * .15]), at([1.3 + i * 1.1, -1.2])], .7, 1); g.restore();
   }
   begin(yaw, lean, s) { seed = s * 7919 + 13; this.yaw = yaw; this.lean = lean; const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.cv.width, this.cv.height); g.setTransform(SS, 0, 0, SS, 0, 0); }
   // cut-out margin of bare paper round the figure, then downsample into the sheet

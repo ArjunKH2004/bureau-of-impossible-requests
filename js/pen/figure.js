@@ -29,26 +29,32 @@ export function drawFigure(I, C, pose, seed) {
     const H = [h[0], h[1] + (p.hl || p.hr ? br * .4 : 0), h[2]], [e, w] = I.ik(S, H, C.arm, C.arm, [s * .5, -.9, -.5]);
     const pts = [S, e, w].map(q => I.P(...q)), kind = s > 0 ? p.kl : p.kr;
     const z = (I.P(...e)[2] + I.P(...w)[2] * 2) / 3;
-    return { z, draw: () => {
+    // the shoulder on the far side belongs behind the chest, wherever the hand has got to; then only the forearm comes round in front
+    const tuck = s * sin(yaw) > -.12, rr = C.slim ? [C.slW * .95, C.slW * .85, C.slW * .7] : [C.slW * (C.puff || 1), C.slW * .92, C.slW * .98], col = C.sleeve || C.coat;
+    const round = () => { const q = pts[0], d = Math.atan2(pts[1][1] - q[1], pts[1][0] - q[0]), o = q[0] < I.P(0, S[1], 0)[0] ? 1 : -1, L = []; for (let i = 0; i <= 12; i++) { const a = d + o * (PI / 2 + i / 12 * PI * .62); L.push([q[0] + cos(a) * rr[0] * UNIT, q[1] + sin(a) * rr[0] * UNIT]); } I.pen(L, 1.6, 1); };
+    const out = Math.sign(pts[0][0] - I.P(0, S[1], 0)[0]) || s, edge = y => { let m = -1e9; for (const q of I.sil(T)) if (abs(q[1] - y) < 7) m = max(m, q[0] * out); return m * out; }, held = s > 0 ? p.pl : p.pr, clear = tuck && s * H[0] > C.shW + 1 && !(held && !PROPS[held].behind) && (pts[2][0] - edge(pts[2][1])) * out > -5; // clear: the whole arm hangs beside the body
+    return { z: clear ? -1 : z, tuck, upper: () => { I.tube(pts, rr, col, { cap: 1 }); round(); }, draw: part => {
       const prop = s > 0 ? p.pl : p.pr; if (prop && PROPS[prop].behind) PROPS[prop].draw(I, pts[2], C, p, s);
-      if (kind !== 'none') I.hand(pts[2], pts[1], kind, C.skin, C.handS || 1);
-      I.tube(pts, C.slim ? [C.slW * .95, C.slW * .85, C.slW * .7] : [C.slW * (C.puff || 1), C.slW * .92, C.slW * .98], C.sleeve || C.coat, { cap: 1 });
+      if (kind !== 'none') I.hand(pts[2], pts[1], kind, C.skin, C.handS || 1, s);
+      if (part) { const g = I.g, L = I.sil(T), e2 = [edge(pts[1][1]) - out * 2, pts[1][1]], m = [lerp(e2[0], pts[2][0], .5), lerp(e2[1], pts[2][1], .5) + 2]; // in from the edge of the body, never out of the middle of it
+        g.save(); g.beginPath(); L.forEach((v, i) => i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1])); g.clip(); I.tube([[e2[0] + out * 14, e2[1] - 3], m, pts[2]], [rr[1] * 1.05, (rr[1] + rr[2]) / 2, rr[2]], col); g.restore();
+      } else { I.tube(pts, rr, col, { cap: 1 }); round(); }
       const u = I.P(...w.map((v, i) => lerp(v, e[i], .1))), v = I.P(...w.map((x, i) => lerp(x, e[i], C.guard ? .85 : .24)));
       if (C.cuff) I.tube([u, v], [C.slW * (C.slim ? .78 : 1.02), C.slW * (C.guard ? .95 : 1)], C.cuff, { w: 1.3, dark: C.guard });
       if (prop && !PROPS[prop].behind) PROPS[prop].draw(I, pts[2], C, p, s);
     } };
   };
   const A = [arm(-1), arm(1)].sort((a, b) => a.z - b.z);
-  A.filter(a => a.z < 0).forEach(a => a.draw());
+  A.filter(a => a.z < 0).forEach(a => a.draw()); A.filter(a => a.z >= 0 && a.tuck).forEach(a => a.upper());
   { const Y = C.head.y + by, n0 = I.P(0, C.shY + by - 2, 0), n1 = I.P(0, Y - C.head.h * .55, (C.head.fwd || 0) * .8), w = C.head.neck || 5; I.tube([n0, n1], [w * 1.15, w], C.skin, { w: 1.3, open: 1 }); }
   I.turned(T, C.coat, { gap: 2.7, dark: C.dark || 0, folds: C.folds, vert: C.vert || 0, detail: C.detail && (S => C.detail(I, S, p)) });
   if (C.dress) C.dress(I, T, p, by);
   const front = A.filter(a => a.z >= 0);
   const headFirst = cos(yaw) > -.2;
-  if (!headFirst) front.forEach(a => a.draw());
+  if (!headFirst) front.forEach(a => a.draw(a.tuck));
   head(I, C, p, by);
   if (C.over) C.over(I, T, p, by);
-  if (headFirst) front.forEach(a => a.draw());
+  if (headFirst) front.forEach(a => a.draw(a.tuck));
 }
 
 function shoe(I, h, t, col) {
