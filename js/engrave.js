@@ -107,6 +107,15 @@ export function plateMat(map, { ink = .28, glow = .12, cut = .5, side = THREE.Fr
     vertexShader: `out vec3 vN,vW,vC,vA; out vec2 vU; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); vC=vec3(1); vA=vec3(0); vU=uv; gl_Position=projectionMatrix*viewMatrix*w; }`,
     fragmentShader: COMMON + `uniform sampler2D map; uniform float uInk,uGlow; void main(){ vec4 m=texture(map,vU); if(m.a<${cut.toFixed(2)}) discard; vec3 n=normalize(vN); float t=lit(n)*(1.-uGlow)+uGlow*1.8; vec2 w=vW.xy+vW.zy*.7; g0=vec4(m.rgb,clamp(t*.5,0.,1.)); g1=vec4(n*.5+.5,.5); g3=vec4(1.-uOp); g2=vec4(cuts(w.y),cuts(w.x*.76+w.y*.65),1.,uInk); }` });
 }
+// the way out of a room: a ring of light turning on the floor, an arrow to the door, and strokes of light rising from it
+export function wayMat(up, dir = 1) {
+  return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, polygonOffset: !up, polygonOffsetFactor: -3, polygonOffsetUnits: -3, uniforms: { ...U, uDir: { value: dir }, uGo: { value: 1 }, uNear: { value: 0 } },
+    vertexShader: `out vec3 vN,vW,vC,vA; out vec2 vU; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=vec3(0,1,0); vC=vec3(1); vA=vec3(0); vU=uv; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: COMMON + `uniform float uDir,uGo,uNear; void main(){ float T=uTime*uGo; vec3 c=vec3(1.,.8,.36);
+      ${up ? `float n=30., i=floor(vU.x*n), f=fract(vU.x*n)-.5, h=h1(vec2(i,3.)), y=fract(vU.y*.8-T*(.1+h*.12)+h1(vec2(i,7.))); float top=.5+h*.4+uNear*.2; if(h<.25||vU.y>top||abs(f)>.17*(1.-vU.y/top)+.03||y>.42) discard;`
+      : `vec2 p=(vU-.5)*2.; float r=length(p), a=atan(p.y,p.x)/6.28318; bool on=r>.9&&r<.99; on=on||(r>.7&&r<.82&&fract(a*16.+T*.35)<.6); on=on||(r>.6&&r<.63); vec2 q=vec2(p.x,p.y*uDir+sin(T*2.6)*.05); on=on||(q.y>-.34&&q.y<.04&&abs(q.x)<.1)||(q.y>=.04&&q.y<.38&&abs(q.x)<(.38-q.y)*.85); if(r>1.) discard; if(!on) c=vec3(.13,.24,.2);`}
+      g0=vec4(c,1.); g1=vec4(.5,1.,.5,.5); g3=vec4(0.); g2=vec4(1.,1.,1.,0.); }` });
+}
 // paper figures: art carries its own line, so the plate only darkens them a little in shade
 export function spriteMat(map) {
   return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: { ...U, map: { value: map }, uCell: { value: new THREE.Vector4(0, 0, 1, 1) }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uFlip: { value: 0 }, uFade: { value: 1 } },

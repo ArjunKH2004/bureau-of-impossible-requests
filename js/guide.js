@@ -1,7 +1,7 @@
 // The helping hand: works out the visitor's next step from the record, and what in this room to point at.
 import { PIECES } from './docs.js';
 import { esc } from './ui.js';
-const OUT = { street: 'Enter the Bureau', temporal: 'Return to Reception', emotional: 'Return to Reception', alternate: 'Take the lift down', canteen: 'Back to Reception', records: 'Return to the landing', room4: 'Return to the landing', afternoon: 'Let the afternoon close' };
+export const OUT = { street: 'Enter the Bureau', temporal: 'Return to Reception', emotional: 'Return to Reception', alternate: 'Take the lift down', canteen: 'Back to Reception', records: 'Return to the landing', room4: 'Return to the landing', afternoon: 'Let the afternoon close' };
 const IN = { temporal: 'Temporal Affairs', emotional: 'Emotional Affairs', alternate: 'Take the lift to 3½', records: 'Restricted Records', room4: 'Department 4: Prior Arrivals' };
 // where the proof of each part is: [room, label, the question]
 const AT = { slip: ['temporal', 'Set the almanac', 'When were you here before?'], sorry: ['emotional', 'Weigh the letters', 'Why was this place built?'], better: ['alternate', 'See what else he might have said', 'What if it had gone differently?'] };
