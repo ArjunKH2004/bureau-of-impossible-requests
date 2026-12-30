@@ -1,5 +1,5 @@
 // Nothing on the desk scrolls. A document that is too tall is first set tighter, then in two columns, then very slightly smaller, and only then turned over.
-const BOX = '.cols,.three,.cols>div,section,ul,table,tbody,.shelf,.stamps,.pins,.pair,.trip,.lkgrid,.opts,.folio:not(.doc)', STAY = '.x,.stamp,.tool,.shade,.ink,.keep,.turn,.flags,.stay,.look .fig,.look .act', HEAD = 'h3,.lede';
+const BOX = '.cols,.three,.same,.cols>div,section,ul,table,tbody,.shelf,.stamps,.pins,.pair,.trip,.lkgrid,.opts,.folio:not(.doc)', STAY = '.x,.stamp,.tool,.shade,.ink,.keep,.turn,.flags,.stay,.look .fig,.look .act', HEAD = 'h3,.lede';
 export function pager(n, desk, at = null) {
   const wideOK = n.classList.contains('form') && !n.classList.contains('look') && !n.classList.contains('leaflet'), secs = [...n.querySelectorAll('[data-tab]')];
   const nav = document.createElement('nav'); nav.className = 'turn'; nav.setAttribute('aria-label', 'Pages'); nav.innerHTML = '<button type="button">‹ Back</button><span aria-live="polite"></span><button type="button">Next ›</button>'; const [back, next] = nav.querySelectorAll('button'), said = nav.querySelector('span'); let flags;

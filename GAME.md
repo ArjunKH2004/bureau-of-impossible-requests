@@ -151,7 +151,7 @@ He could not forget it. So he built the place: the Bureau of Impossible Requests
 
 - **When?** Set the almanac to 14 October (the register), 1871 (the plinth outside, or the staff photograph), ten past four (the stopped clock).
 - **Why?** Of three unaddressed letters, yours is the one signed A. V.: it is dated the fourteenth, you asked something, and he never learned your name. The others are to somebody who said nothing, and to somebody whose name was known.
-- **What if?** The two files in Alternate Outcomes are six loose pages. Three belong to the afternoon with the bad answer, which built the Bureau. Three belong to the kind one, which did not.
+- **What if?** Alternate Outcomes lets you change what the man said to the stranger, and shows what stands on the same ground today. A kind answer leaves a car park. “Have you tried the post office?” leaves a post office. Only “There is no such place” leaves the Bureau, because he could not forget saying it.
 - **Who is A. V., and where is he now?** Mr Quist, by the benches. He holds ticket 0001, the register has him back every day since the first week, he gives the courier the same letter daily, Mr Hob's engine prints ticket one only for people in the building, and every decision you receive says application 000001 (A. Vell) is still waiting.
 
 ### The ending

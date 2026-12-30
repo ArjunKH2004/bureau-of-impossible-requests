@@ -4,7 +4,7 @@ import { esc } from './ui.js';
 const OUT = { street: 'Enter the Bureau', temporal: 'Return to Reception', emotional: 'Return to Reception', alternate: 'Take the lift down', canteen: 'Back to Reception', records: 'Return to the landing', room4: 'Return to the landing', afternoon: 'Let the afternoon close' };
 const IN = { temporal: 'Temporal Affairs', emotional: 'Emotional Affairs', alternate: 'Take the lift to 3½', records: 'Restricted Records', room4: 'Department 4: Prior Arrivals' };
 // where the proof of each part is: [room, label, the question]
-const AT = { slip: ['temporal', 'Set the almanac', 'When were you here before?'], sorry: ['emotional', 'Weigh the letters', 'Why was this place built?'], better: ['alternate', 'Sort the dropped files', 'What if it had gone differently?'] };
+const AT = { slip: ['temporal', 'Set the almanac', 'When were you here before?'], sorry: ['emotional', 'Weigh the letters', 'Why was this place built?'], better: ['alternate', 'See what else he might have said', 'What if it had gone differently?'] };
 const DEPT = ['temporal', 'emotional', 'alternate'], touch = () => matchMedia('(pointer:coarse)').matches;
 // where the visit has got to. Never shown as directions: the folio quotes t where there is a k, and the scripted visits in tools/ walk to at
 function step(s, room) {

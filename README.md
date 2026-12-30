@@ -22,7 +22,7 @@ Three departments each hold one piece of your own answer. None of them will tell
 | --- | --- | --- |
 | **Temporal Affairs** | When: set the almanac to the right moment | Mr Tace, a tired clerk |
 | **Emotional Affairs** | Why: find the letter that was meant for you | Miss Marrow |
-| **Alternate Outcomes** | What if: put two dropped files back together | Mr Larkwood, and also Mr Larkwood |
+| **Alternate Outcomes** | What if: change one answer and see what stands here instead | Mr Larkwood, and also Mr Larkwood |
 
 ![The main hall, with its red carpet, its great clock and the reception desk](docs/reception.jpg)
 
