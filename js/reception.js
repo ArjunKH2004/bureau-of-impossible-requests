@@ -60,7 +60,7 @@ export function reception(S) { // S: {scene, solids, items, ...} - filled in by 
   m.push(0, 0, ZN + .02); for (let i = 0; i < 32; i++) { const a = (i + .5) / 32 * PI * 2; m.push(cos(a) * 2.8, H + 3.4 + sin(a) * 2.8, .1, 0, 1, 0, a - PI / 2); m.box(0, -.3, 0, .53, .58, .5, { c: i % 2 ? C.pale : C.stone }); m.pop(); } m.pop();
   for (const s of [-1, 1]) for (const [x, w] of [[8.6, 2.2]]) { m.push(s * x, 8.55, ZN + .05); m.pane(0, 1.1, .02, w, 2.4, 'z+', { c: C.paper, p: 10 }); for (const q of [-1, 1]) m.box(q * (w / 2 + .1), -.1, 0, .24, 2.5, .24, { c: C.pale }); m.box(0, -.25, .06, w + .7, .18, .4, { c: C.pale }); m.pop(); }
   // landing doors: Records (left) and the lift (right); between them, a doorcase with nothing in it
-  m.push(-8.6, LY, ZN + .04); m.doorcase(0, 0, 0, 1.7, 2.8, { c: C.stone }); m.leaf(0, 0, -.02, 1.7, 2.8, { c: 0x4a3f3a }); for (let i = 0; i < 9; i++) m.box(-.72 + i * .18, 0, .3, .035, 2.8, .035, { c: C.black, p: 5, id: .61 }); for (const y of [.3, 1.4, 2.5]) m.box(0, y, .3, 1.7, .06, .05, { c: C.black, p: 5, id: .61 }); m.pop();
+  m.push(-8.6, LY, ZN + .04); m.doorcase(0, 0, 0, 1.7, 2.8, { c: C.stone }); m.pane(0, 1.4, .04, 1.7, 2.8, 'z+', { c: C.black, ink: 1 }); m.pop();
   m.push(8.6, LY, ZN + .04); m.box(0, 0, 0, 2.9, 3.4, .3, { c: C.green, p: 2 }); m.box(0, 0, .12, 2.1, 2.75, .14, { c: C.black, p: 5 }); m.box(0, 3.4, .05, 3.2, .16, .5, { c: C.brass, p: 8 }); m.slab([[-1.5, 3.56], [1.5, 3.56], [1.2, 4.1], [.5, 4.45], [-.5, 4.45], [-1.2, 4.1]], .16, { c: C.green, p: 0 }); m.ring(0, 3.6, .22, .62, .04, { c: C.brass, p: 8, arc: PI }); for (let i = 0; i < 8; i++) { const a = i / 7 * PI; m.box(cos(a) * .5, 3.58 + sin(a) * .5, .2, .05, .05, .03, { c: C.brass, p: 8 }); } m.pop();
   // the desk
   m.desk(0, -3.4, 5, 1.15, 1.12); for (const s of [-1, 1]) { m.push(s * 2.85, 0, -4.3, -s * PI / 2.0); m.desk(0, 0, 2, .9, 1.12); m.pop(); m.lamp(s * 2.05, 1.12, -3.5); m.box(s * 2.85, 1.12, -5.0, .7, .5, .5, { c: C.brown, p: 3 }); }
@@ -104,6 +104,7 @@ export function reception(S) { // S: {scene, solids, items, ...} - filled in by 
   S.queueTex = A.sheet(1024, 340, () => { }); add(plate(S.queueTex, 0, 4.7, -4.45, 3.1, 1.03, { ink: .2, glow: .3 }));
   // doors that open
   const leaf = (x, c) => { const p = new THREE.Group(); p.position.set(x - .85, 0, -13.1); p.add(part(k => k.leaf(.85, 0, 0, 1.7, 2.9, { c }))); return add(p); };
+  { const p = S.doorR = add(new THREE.Group()); p.position.set(-8.6 - .85, LY, ZN + .15); p.add(part(k => k.leaf(.85, 0, 0, 1.7, 2.8, { c: 0x4a3f3a }))); } // Records. Four bars are laid across it: js/four.js
   S.doorT = leaf(-10.6, C.green); S.doorE = leaf(10.6, C.green); add(part(k => { for (const s of [-1, 1]) k.pane(s * 10.6, 1.45, -13.18, 1.7, 2.9, 'z+', { c: C.black, ink: 1 }); }));
   S.liftGate = add(part(k => { for (let i = 0; i < 12; i++) { k.push(-.95 + i * .173, 1.35, 0, 0, 1, 0, i % 2 ? .13 : -.13); k.box(0, -1.35, 0, .028, 2.7, .02, { c: C.brass, p: 8 }); k.pop(); } }, 8.6, LY, ZN + .36));
   S.bell = add(part(k => { k.lathe(0, 0, 0, [[.13, 0], [.13, .02], [.11, .03], [.1, .08], [.05, .12], [.015, .13], [.015, .16], [.025, .17], [0, .19]], { c: C.brass, p: 8 }); }, .55, 1.13, -3.15));
