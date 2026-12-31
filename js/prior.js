@@ -17,6 +17,7 @@ function shards() { // the plaster, already in pieces: a crooked grid, so that e
 
 // h: { S, cam, still }. The room is Reception, with everyone in their places. Resolves when it has been seen or skipped
 export function play(h) {
+  Sound.prime('door4');
   const { S, cam } = h, who = id => S.npcs.find(n => n.id === id), hob = who('hob'), caul = who('caul'), thrane = who('thrane'), boy = who('courier'), [tace, marrow, ottery, moll, pip] = ['tace', 'marrow', 'ottery', 'moll', 'pip'].map(who);
   const set = new THREE.Group(); set.position.set(0, LY, Z); S.scene.add(set); const P = shards(); for (const p of P) { p.g.position.set(p.x, p.y, .33); p.g.visible = false; set.add(p.g); }
   const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#2a1f1b'; g.beginPath(); g.arc(64, 64, 62, 0, 7); g.fill(); g.fillStyle = '#f0c75e'; g.beginPath(); g.arc(64, 64, 54, 0, 7); g.fill(); g.fillStyle = '#2a1f1b'; g.beginPath(); g.arc(64, 50, 17, 0, 7); g.fill(); g.beginPath(); g.moveTo(58, 56); g.lineTo(70, 56); g.lineTo(78, 100); g.lineTo(50, 100); g.fill();
@@ -36,13 +37,13 @@ export function play(h) {
     [T.hob, () => put(hob, -9.2, 1.75)], [T.hob + .4, () => Sound.crack(.35)], ...react(hob, T.hob, 'work', 'surprise'),
     [T.boy, () => { turn(boy, true); boy.fig.base = 'walk'; act(boy, 'walk'); }], [T.boy + .8, () => { Sound.crack(.5); boy.fig.base = 'idle'; act(boy, 'idle'); }],
     [T.caul + .4, () => Sound.crack(.9)], ...react(caul, T.caul, 'work', 'surprise'),
-    [T.fall + .5, () => { door.visible = lit.visible = true; Sound.crack(1); Sound.rubble(); }], [T.fall + 2.0, () => { sign.visible = true; Sound.paper(.25); Sound.odd(); }], [T.fall + 3.8, () => { key.visible = false; Sound.latch(); }], [T.fall + 4.1, () => Sound.door()],
+    [T.fall + .5, () => { door.visible = lit.visible = true; Sound.crack(1); Sound.rubble(); }], [T.fall + 2.0, () => { sign.visible = true; Sound.paper(.25); Sound.odd(); }], [T.fall + 2.5, () => Sound.say('door4')], [T.fall + 3.8, () => { key.visible = false; Sound.latch(); }], [T.fall + 4.1, () => Sound.door()],
     [T.tace, () => { show(true); S.doorT.rotation.y = S.doorE.rotation.y = 1.3; }], ...react(tace, T.tace, 'work', 'surprise'), ...react(marrow, T.marrow, 'work', 'surprise'), ...react(ottery, T.ottery, 'work', 'surprise'), ...react(moll, T.moll, 'work', 'look'), ...react(pip, T.pip, 'idle', 'gesture', 'talk'),
     [T.desk, () => { put(moll, -2.5, -17.2); put(pip, 4.1, -17.4); for (const n of [caul, moll, pip]) { n.fig.base = 'idle'; act(n, 'idle'); } Sound.tick(); }], ...react(thrane, T.desk + .4, 'work', 'surprise'), [T.desk + 1, () => Sound.odd()],
   ].map(q => ({ at: q[0], f: q[1] }));
   return new Promise(done => {
     let t = 0, said = null, over = 0;
-    const finish = () => { if (over) return; over = 1; removeEventListener('keydown', onkey, true); h.run = null; document.body.classList.remove('film'); box.remove(); set.removeFromParent(); door.visible = lit.visible = sign.visible = true; sign.material.uniforms.uFade.value = 1; done(); };
+    const finish = () => { if (over) return; over = 1; Sound.hush(); removeEventListener('keydown', onkey, true); h.run = null; document.body.classList.remove('film'); box.remove(); set.removeFromParent(); door.visible = lit.visible = sign.visible = true; sign.material.uniforms.uFade.value = 1; done(); };
     const onkey = e => { if (/^(Escape|Enter| |e)$/i.test(e.key)) { e.stopPropagation(); e.preventDefault(); finish(); } }; addEventListener('keydown', onkey, true); box.querySelector('button').onclick = finish;
     h.run = dt => {
       t += dt; if (t >= T.end) return finish(); for (const q of cues) if (!q.done && t >= q.at) { q.done = 1; q.f(); } for (const n of S.npcs) if (n.fig && !n.cat) n.fig.tick(dt);
@@ -66,7 +67,7 @@ export function play(h) {
       else if (t < T.desk) near(pip, T.pip, T.desk, .5);
       else if (t < T.smile) { const u = go(T.desk, T.smile); look([.1, 1.95, 1.2 - u * .9], [0, 2.75, -8], tall ? 40 : 38); }
       if (t >= T.smile) { const v = t - T.smile, i = still ? +(v > 1) : Math.max(0, Math.min(6, Math.floor((v - .9) * 7))); mouth.forEach((c, j) => { c.hidden = j !== i; c.style.transform = still ? '' : `scale(${1 + ease(v / 3.8) * .07})`; }); }
-      const l = t > T.fall + 3.4 && t < T.tace - .1; if (l !== said) { said = l; cap.classList.toggle('on', l); if (l) cap.innerHTML = '<b>Department 4</b> <span>A door that has been waiting since 1874 is allowed to be there.</span>'; }
+      const l = t > T.fall + 2.5 && t < T.fall + 8.1; /* it is still being said when the others look up */ if (l !== said) { said = l; cap.classList.toggle('on', l); if (l) cap.innerHTML = '<b>Department 4</b> <span>A door that has been waiting since 1874 is allowed to be there.</span>'; }
     };
   });
 }
