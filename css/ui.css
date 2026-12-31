@@ -153,6 +153,7 @@ body.film :is(#tag,#plate,#step,#point,#notes,#folk,#tabs,#ctl){display:none!imp
 #film p{position:absolute;z-index:1;left:0;right:0;bottom:0;min-height:var(--bar);margin:0;padding:4px 20px;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:0 14px;color:#efe4c8;font:italic 500 clamp(17px,2.2vw,28px)/1.25 var(--corm);text-align:center;text-wrap:balance;opacity:0;transition:opacity .25s}#film p.on{opacity:1}
 #film b{color:#cda85a;font:400 .86em/1.2 var(--fell)}
 #film button{position:absolute;z-index:1;right:calc(10px + env(safe-area-inset-right));top:calc(var(--bar)/2);transform:translateY(-50%);min-width:64px;min-height:44px;color:#d8c9a9;font:400 18px var(--fell);pointer-events:auto}#film button:hover{color:#fff}#film button:focus-visible{outline-color:#cda85a;outline-offset:-4px}
+#film .mouth{position:absolute;z-index:-1;left:0;top:var(--bar);width:100%;height:calc(100% - 2*var(--bar));object-fit:cover;object-position:66% 70%;transform-origin:59% 60%}#film .mouth[hidden]{display:none}
 @media(max-width:600px){#film p{flex-direction:column;gap:4px;font-size:21px}}
 
 @media(max-width:720px){.ltrs header img{display:none}.ltrs header{padding-bottom:5px;margin-bottom:8px}.doc.ltrs .hand{font-size:25px;line-height:1.2}.ltrs .three{margin-top:8px;gap:12px}.doc.ltrs p{margin-bottom:6px;line-height:1.4}.ltrs .opt{margin:0}}

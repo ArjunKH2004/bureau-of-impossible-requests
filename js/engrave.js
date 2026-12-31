@@ -103,9 +103,9 @@ export const surfaceMat2 = surfaceMat.clone(); surfaceMat2.uniforms = U; surface
 // hand-drawn plates (signs, clock faces, charts, documents) printed on geometry
 export function plateMat(map, { ink = .28, glow = .12, cut = .5, side = THREE.FrontSide } = {}) {
   map.colorSpace = THREE.NoColorSpace; map.anisotropy = 8;
-  return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side, uniforms: { ...U, map: { value: map }, uInk: { value: ink }, uGlow: { value: glow } },
+  return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side, uniforms: { ...U, map: { value: map }, uInk: { value: ink }, uGlow: { value: glow }, uFade: { value: 1 } },
     vertexShader: `out vec3 vN,vW,vC,vA; out vec2 vU; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); vC=vec3(1); vA=vec3(0); vU=uv; gl_Position=projectionMatrix*viewMatrix*w; }`,
-    fragmentShader: COMMON + `uniform sampler2D map; uniform float uInk,uGlow; void main(){ vec4 m=texture(map,vU); if(m.a<${cut.toFixed(2)}) discard; vec3 n=normalize(vN); float t=lit(n)*(1.-uGlow)+uGlow*1.8; vec2 w=vW.xy+vW.zy*.7; g0=vec4(m.rgb,clamp(t*.5,0.,1.)); g1=vec4(n*.5+.5,.5); g3=vec4(1.-uOp); g2=vec4(cuts(w.y),cuts(w.x*.76+w.y*.65),1.,uInk); }` });
+    fragmentShader: COMMON + `uniform sampler2D map; uniform float uInk,uGlow,uFade; void main(){ vec4 m=texture(map,vU); if(m.a<${cut.toFixed(2)}) discard; if(uFade<1.&&h1(floor(gl_FragCoord.xy/2.))>uFade) discard; vec3 n=normalize(vN); float t=lit(n)*(1.-uGlow)+uGlow*1.8; vec2 w=vW.xy+vW.zy*.7; g0=vec4(m.rgb,clamp(t*.5,0.,1.)); g1=vec4(n*.5+.5,.5); g3=vec4(1.-uOp); g2=vec4(cuts(w.y),cuts(w.x*.76+w.y*.65),1.,uInk); if(uFade<1.){ g1=vec4(.5,.5,1.,1.); g2=vec4(1.,1.,1.,0.); } /* no line round every speck */ }` });
 }
 // the way out of a room: a ring of light turning on the floor, an arrow to the door, and strokes of light rising from it
 export function wayMat(up, dir = 1) {

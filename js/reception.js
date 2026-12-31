@@ -54,6 +54,8 @@ export function reception(S) { // S: {scene, solids, items, ...} - filled in by 
   }
   for (const s of [-1, 1]) m.pane(s * 6.4, 1.5, -13.3, 3.2, 3, 'z+', { c: C.stone, p: 1 });
   m.pane(0, LY, -16.9, 27, 7.2, 'y+', { c: C.pale, p: 4 });
+  // the two ends of the landing: a wall each, with a dado, a cornice and a tall window
+  for (const s of [-1, 1]) { m.push(s * 13.34, 0, -16.8, s > 0 ? -PI / 2 : PI / 2); m.pane(0, 9.5, 0, 7.4, 13, 'z+', { c: C.stone, p: 1, mid: 1 }); m.box(0, LY, .06, 7.4, 1.3, .1, { c: C.green, p: 16 }); m.box(0, LY + 1.3, .09, 7.4, .12, .18, { c: C.pale }); m.box(0, LY, .1, 7.4, .2, .16, { c: C.pale }); m.cornice(-3.6, 3.6, LY + 3.95, .1, { p: 15 }); m.cornice(-3.6, 3.6, H, .1, {}); m.pane(0, LY + 2.75, .03, 1.5, 2, 'z+', { c: C.paper, p: 10 }); for (const q of [-1, 1]) m.box(q * .84, LY + 1.72, .06, .18, 2.05, .2, { c: C.pale }); m.box(0, LY + 1.6, .1, 2.1, .14, .32, { c: C.pale }); m.box(0, LY + 3.72, .08, 2.1, .2, .26, { c: C.pale, p: 9 }); for (const q of [-.25, .25]) m.box(q, LY + 1.75, .06, .04, 2, .05, { c: C.black, ink: 0 }); m.box(0, LY + 2.9, .06, 1.5, .04, .05, { c: C.black, ink: 0 }); m.pop(); }
   // north wall and the great clock
   m.pane(0, 11, ZN, 27, 16, 'z+', { c: C.stone, p: 1, mid: 1 }); for (const s of [-1, 1]) { m.push(0, LY, 0); m.column(s * 5.2, ZN + .7, 8.2, .52, { solid: 0, drum: 2.6 }); m.column(s * 12, ZN + .7, 8.2, .52, { solid: 0, drum: 2.6 }); m.pop(); }
   m.cornice(-13.4, 13.4, H, ZN + .5, { p: 9 }); m.cornice(-13.4, 13.4, LY + 3.95, ZN + .1, { p: 15 });
@@ -96,7 +98,7 @@ export function reception(S) { // S: {scene, solids, items, ...} - filled in by 
   S.bigClock = add(hands(0, H + 3.4, ZN + .36, 2.38)); S.caseClock = add(hands(4.6, 2.79, -5.86, .4));
   S.caseFace = add(plate(A.paperBits.clocks({ window: '22 DEC 26' }), 4.6, 2.79, -5.9, .84, .84, { ink: .3, glow: .2 }));
   S.pendulum = add(part(k => { k.box(0, -.95, 0, .025, .9, .015, { c: C.brass, p: 8 }); k.cyl(0, -.98, 0, .12, .03, { rx: PI / 2, c: C.brass, p: 8 }); }, 4.6, 2.05, -5.9)); 
-  add(plate(A.sign('Temporal Affairs', 'DEPT. 2 — PAST, PRESENT & OTHER'), -10.6, 4.55, -12.9, 3.2, .8)); add(plate(A.sign('Emotional Affairs', 'DEPT. 3 — BY APPOINTMENT OR OTHERWISE'), 10.6, 4.55, -12.9, 3.2, .8));
+  S.below = [add(plate(A.sign('Temporal Affairs', 'DEPT. 2 — PAST, PRESENT & OTHER'), -10.6, 4.55, -12.9, 3.2, .8)), add(plate(A.sign('Emotional Affairs', 'DEPT. 3 — BY APPOINTMENT OR OTHERWISE'), 10.6, 4.55, -12.9, 3.2, .8))]; // they stand up past the landing, in front of anybody at its ends
   add(plate(A.sign('Canteen', '& LOST PROPERTY', { bg: A.RED, fg: '#ecdcb6', h: 300, s: 130, s2: 52 }), 12, 3.3, 4.5, 1.8, .53)).material.side = THREE.DoubleSide;
   add(plate(A.sign('Records', 'RESTRICTED · FORM 9-R', { bg: A.RED, fg: '#ecdcb6', s: 110 }), -8.6, LY + 4.35, ZN + .8, 2.2, .55)); add(plate(A.sign('Lift', 'ALL FLOORS, INCL. 3½', { s: 110 }), 8.6, LY + 5.0, ZN + .3, 1.9, .47));
   add(plate(A.sign('Reception', null, { h: 170, s: 110 }), 0, .56, -2.755, 1.9, .31)); 
@@ -112,7 +114,7 @@ export function reception(S) { // S: {scene, solids, items, ...} - filled in by 
   S.phone = add(part(k => { k.lathe(0, 0, 0, [[.05, 0], [.04, .3], [.07, .34]], { c: C.brass, p: 8, seg: 10 }); k.cyl(0, .38, .03, .07, .1, { rx: PI / 2, rt: .035, c: C.black, seg: 12 }); k.cyl(.12, .1, 0, .035, .26, { c: C.black, seg: 10 }); }, 6.2, .96, .1));
   // the niche where Room 4 is said to be
   S.ghost = add(part(k => { k.doorcase(0, 0, 0, 1.8, 2.8, { c: C.pale, ped: 0 }); k.pane(0, 1.4, .06, 1.8, 2.8, 'z+', { c: C.plaster, p: 18 }); k.box(.72, 1.18, .07, .03, .12, .01, { c: C.ink }); }, 0, LY, ZN + .04));
-  S.room4 = add(part(k => { k.leaf(0, 0, .02, 1.8, 2.8, { c: C.green }); }, 0, LY, ZN + .1)); S.room4.visible = false; S.sign4 = add(plate(A.sign('Prior Arrivals', 'DEPT. 4'), 0, LY + 3.5, ZN + .36, 2, .5)); S.sign4.visible = false;
+  S.room4 = add(new THREE.Group()); S.room4.position.set(-.9, LY, ZN + .22); S.room4.add(part(k => k.leaf(.9, 0, 0, 1.8, 2.8, { c: C.green }))); S.lit4 = add(plate(A.sheet(180, 280, (g, w, h) => { const q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#f6dc97'); q.addColorStop(1, '#fff3cf'); g.fillStyle = q; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9a45a'; g.lineWidth = 1.4; for (let i = 0; i < 26; i++) { g.beginPath(); g.moveTo(w * .5 + (i - 12.5) * 3, h * .42); g.lineTo(w * .5 + (i - 12.5) * 26, h); g.stroke(); } }), 0, LY + 1.4, ZN + .14, 1.8, 2.8, { ink: 0, glow: 1 })); S.room4.visible = S.lit4.visible = false; S.sign4 = add(plate(A.sign('Prior Arrivals', 'DEPT. 4'), 0, LY + 3.5, ZN + .36, 2, .5)); S.sign4.visible = false;
   S.paperFly = add(part(k => k.box(0, 0, 0, .3, .004, .22, { c: C.paper }), -10.9, .62, 1.95)); S.paperFly.userData.noShade = true;
   return S;
 }
